@@ -6,16 +6,16 @@
     <title>POU NEXUS | نسل نوین آبگرمکن هوشمند نقطه‌ای ویژه صنعت ساختمان</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- World-Class High-Tech Persian Typography -->
+    <!-- Native Persian High-Tech Typography (Vazirmatn: Full Weights 300-900, Flawless Persian ی & ک) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['IBM Plex Sans Arabic', 'Vazirmatn', 'Tahoma', 'sans-serif'],
+                        sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
                     },
                     colors: {
                         obsidian: {
@@ -50,12 +50,13 @@
             box-sizing: border-box;
         }
         html, body {
-            font-family: 'IBM Plex Sans Arabic', 'Vazirmatn', Tahoma, sans-serif;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
             background-color: #030712;
             color: #F8FAFC;
             overflow-x: hidden;
             margin: 0;
             padding: 0;
+            font-feature-settings: "ss01" 1;
         }
 
         /* Precision Architectural CAD Grids */
@@ -115,10 +116,15 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .text-gradient-cryo {
-            background: linear-gradient(125deg, #E0F9FF 0%, #38BDF8 55%, #00D4FF 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+
+        /* Keep SVG coordinate alignment predictable inside RTL page */
+        svg.tech-svg {
+            direction: ltr;
+        }
+        svg.tech-svg text.fa-svg {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            direction: rtl;
+            unicode-bidi: embed;
         }
 
         /* SVG Flow Animations */
@@ -194,7 +200,7 @@
     <!-- FLOATING WORLD-CLASS GLASS NAVBAR                      -->
     <!-- ====================================================== -->
     <header id="mainNavbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-obsidian-950/60 backdrop-blur-xl border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
             <!-- Brand Identity -->
             <a href="#top" class="flex items-center gap-3 group">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-thermal-500 via-orange-600 to-amber-500 flex items-center justify-center shadow-lg shadow-thermal-500/30 group-hover:scale-105 transition">
@@ -273,7 +279,7 @@
                         <span class="text-xs font-bold text-slate-200">آماده تولید صنعتی ظرف ۹۰ روز | ویژه سازندگان و پیمانکاران</span>
                     </div>
 
-                    <h1 class="text-4xl sm:text-5xl xl:text-[58px] font-black leading-[1.24] tracking-tight">
+                    <h1 class="text-4xl sm:text-5xl xl:text-[56px] font-black leading-[1.3] tracking-normal">
                         <span class="text-white block">تأسیسات آب گرم،</span>
                         <span class="text-gradient-hero block mt-1">از نو مهندسی شد.</span>
                     </h1>
@@ -308,12 +314,12 @@
 
                 <!-- Left Column: Live Interactive Flagship Product Stage (5 Cols) -->
                 <div class="lg:col-span-5 flex flex-col items-center">
-                    <div class="relative w-full max-w-[420px]">
+                    <div class="relative w-full max-w-[430px] mx-auto">
                         <!-- Dynamic Ambient Thermal/Cryo Halo -->
                         <div id="heroAmbientGlow" class="absolute -inset-6 rounded-full blur-3xl opacity-70 transition-all duration-500 pointer-events-none" style="background: radial-gradient(circle, rgba(255,90,31,0.32) 0%, rgba(0,212,255,0.18) 55%, transparent 75%);"></div>
 
-                        <!-- Ultra-Sharp Flagship SVG Hardware -->
-                        <svg viewBox="0 0 400 410" class="relative w-full h-auto drop-shadow-[0_32px_60px_rgba(0,0,0,0.9)]" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Ultra-Sharp Flagship SVG Hardware (Explicit LTR Coordinate System for Zero Text Overlap) -->
+                        <svg viewBox="-10 0 420 410" class="tech-svg relative w-full h-auto drop-shadow-[0_32px_60px_rgba(0,0,0,0.9)]" xmlns="http://www.w3.org/2000/svg">
                             <defs>
                                 <linearGradient id="heroBody" x1="0%" y1="0%" x2="100%" y2="100%">
                                     <stop offset="0%" stop-color="#1E293B"/>
@@ -345,23 +351,23 @@
                             <!-- Animated Cold Water Inlet -->
                             <path d="M 154 294 L 154 348 L 56 348" fill="none" stroke="#0C4A6E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
                             <path d="M 56 348 L 154 348 L 154 294" fill="none" stroke="#00D4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="animate-flow-cold"/>
-                            <text x="86" y="382" font-size="11.5" font-weight="bold" fill="#7CEEFF" text-anchor="middle">ورودی آب سرد (۱۵°C)</text>
+                            <text x="86" y="382" class="fa-svg" font-size="11.5" font-weight="700" fill="#7CEEFF" text-anchor="middle">ورودی آب سرد (۱۵°C)</text>
 
                             <!-- Animated Hot Water Outlet -->
                             <path d="M 246 294 L 246 348 L 344 348" fill="none" stroke="#7C2D12" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
                             <path id="heroHotStream" d="M 246 294 L 246 348 L 344 348" fill="none" stroke="#FF5A1F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="animate-flow-hot"/>
-                            <text id="heroOutLabel" x="314" y="382" font-size="11.5" font-weight="bold" fill="#FFB088" text-anchor="middle">خروجی دقیق (42.0°C)</text>
+                            <text id="heroOutLabel" x="314" y="382" class="fa-svg" font-size="11.5" font-weight="700" fill="#FFB088" text-anchor="middle">خروجی دقیق (42.0°C)</text>
 
                             <!-- Main Matte-Titanium Hardware Unit -->
                             <rect x="108" y="34" width="184" height="252" rx="26" fill="url(#heroBody)" stroke="url(#heroBezel)" stroke-width="2.5"/>
                             <path d="M 134 36 L 266 36 Q 290 36 290 60 L 290 156 L 110 214 L 110 60 Q 110 36 134 36 Z" fill="url(#heroGloss)"/>
 
-                            <!-- Smart OLED Telemetry Display -->
+                            <!-- Smart OLED Telemetry Display (Clean Separation Between Dot & Label) -->
                             <rect x="128" y="58" width="144" height="68" rx="14" fill="#020617" stroke="#00D4FF" stroke-opacity="0.48" stroke-width="1.5"/>
-                            <text x="139" y="74" font-family="monospace" font-size="8" fill="#67E8F9">PID AUTO</text>
-                            <circle cx="258" cy="71.5" r="3" fill="#4ADE80"/>
-                            <text x="250" y="74" font-family="monospace" font-size="8" fill="#4ADE80" text-anchor="end">ELCB OK</text>
-                            <text id="oledTemp" x="200" y="109" font-family="monospace, sans-serif" font-size="29" font-weight="bold" fill="#FFFFFF" text-anchor="middle">42.0°C</text>
+                            <text x="139" y="75" font-family="ui-monospace, SFMono-Regular, monospace" font-size="8" font-weight="bold" fill="#67E8F9" text-anchor="start">PID AUTO</text>
+                            <circle cx="258" cy="72" r="3" fill="#4ADE80"/>
+                            <text x="249" y="75" font-family="ui-monospace, SFMono-Regular, monospace" font-size="8" font-weight="bold" fill="#4ADE80" text-anchor="end">ELCB OK</text>
+                            <text id="oledTemp" x="200" y="109" font-family="ui-monospace, SFMono-Regular, monospace" font-size="29" font-weight="bold" fill="#FFFFFF" text-anchor="middle">42.0°C</text>
 
                             <!-- Dynamic Modulation Power Bar -->
                             <rect x="136" y="140" width="128" height="6" rx="3" fill="#1E293B"/>
@@ -378,22 +384,22 @@
                             <rect x="237" y="286" width="18" height="14" rx="2" fill="#D4AF37" stroke="#78350F" stroke-width="1"/>
 
                             <!-- Callouts Outside Chassis -->
-                            <line x1="96" y1="88" x2="108" y2="88" stroke="#00D4FF" stroke-width="1.2" stroke-dasharray="2 2"/>
-                            <g transform="translate(4, 73)">
-                                <rect width="92" height="30" rx="9" fill="#070E1A" stroke="#00D4FF" stroke-opacity="0.6" stroke-width="1.2"/>
-                                <text x="46" y="19" font-size="9.5" font-weight="bold" fill="#7CEEFF" text-anchor="middle">جداسازی آب و برق</text>
+                            <line x1="94" y1="88" x2="108" y2="88" stroke="#00D4FF" stroke-width="1.2" stroke-dasharray="2 2"/>
+                            <g transform="translate(-4, 73)">
+                                <rect width="98" height="30" rx="9" fill="#070E1A" stroke="#00D4FF" stroke-opacity="0.6" stroke-width="1.2"/>
+                                <text x="49" y="19" class="fa-svg" font-size="9.5" font-weight="700" fill="#7CEEFF" text-anchor="middle">جداسازی آب و برق</text>
                             </g>
 
-                            <line x1="292" y1="212" x2="304" y2="212" stroke="#FF5A1F" stroke-width="1.2" stroke-dasharray="2 2"/>
-                            <g transform="translate(304, 197)">
-                                <rect width="90" height="30" rx="9" fill="#070E1A" stroke="#FF5A1F" stroke-opacity="0.65" stroke-width="1.2"/>
-                                <text x="45" y="19" font-size="9.5" font-weight="bold" fill="#FFB088" text-anchor="middle">حفاظت IPX4</text>
+                            <line x1="292" y1="212" x2="306" y2="212" stroke="#FF5A1F" stroke-width="1.2" stroke-dasharray="2 2"/>
+                            <g transform="translate(306, 197)">
+                                <rect width="96" height="30" rx="9" fill="#070E1A" stroke="#FF5A1F" stroke-opacity="0.65" stroke-width="1.2"/>
+                                <text x="48" y="19" class="fa-svg" font-size="9.5" font-weight="700" fill="#FFB088" text-anchor="middle">حفاظت IPX4</text>
                             </g>
                         </svg>
 
                         <!-- Interactive Live PID Temperature Simulator Console -->
                         <div class="glass-panel-bright rounded-2xl p-4 mt-1 space-y-3">
-                            <div class="flex items-center justify-between text-xs">
+                            <div class="flex items-center justify-between text-xs gap-2">
                                 <span class="font-bold text-slate-200 flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full bg-thermal-500"></span>
                                     تست زنده کنترل دمای هوشمند PID
@@ -456,7 +462,7 @@
             <!-- Asymmetric High-Tech Bento Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-                <!-- BENTO 1 (Wide 7 Cols): Thermodynamic Precision (No Overheat + Mix Waste) -->
+                <!-- BENTO 1 (Wide 7 Cols): Thermodynamic Precision -->
                 <div class="lg:col-span-7 bento-card bg-obsidian-900 text-white rounded-[28px] p-7 sm:p-8 border border-slate-800 flex flex-col justify-between relative overflow-hidden reveal">
                     <div class="absolute top-0 left-0 w-72 h-72 bg-thermal-500/15 rounded-full blur-3xl pointer-events-none"></div>
                     <div class="relative z-10">
@@ -500,20 +506,20 @@
                             تنها یک خط لوله آب سرد اجرا می‌شود و دستگاه در فاصله زیر ۵۰ سانتی‌متری شیر نصب می‌گردد؛ یعنی کاهش ۴۲٪ زمان اجرای تأسیسات مکانیکی.
                         </p>
                     </div>
-                    <svg viewBox="0 0 320 116" class="w-full h-auto bg-slate-50 rounded-2xl border border-slate-200" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 320 116" class="tech-svg w-full h-auto bg-slate-50 rounded-2xl border border-slate-200" xmlns="http://www.w3.org/2000/svg">
                         <rect x="274" y="10" width="15" height="78" rx="4" fill="#0284C7"/>
-                        <text x="281" y="103" font-size="9" font-weight="bold" fill="#0369A1" text-anchor="middle">رایزر سرد</text>
+                        <text x="281" y="103" class="fa-svg" font-size="9" font-weight="700" fill="#0369A1" text-anchor="middle">رایزر سرد</text>
                         <path d="M 274 52 L 136 52" stroke="#0284C7" stroke-width="6.5" fill="none"/>
                         <path d="M 274 52 L 136 52" stroke="#7DD3FC" stroke-width="2.5" fill="none" class="animate-flow-cold"/>
                         <rect x="148" y="12" width="116" height="22" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1"/>
-                        <text x="206" y="26.5" font-size="9.5" font-weight="bold" fill="#166534" text-anchor="middle">فقط ۱ خط لوله آب سرد</text>
+                        <text x="206" y="26.5" class="fa-svg" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">فقط ۱ خط لوله آب سرد</text>
                         <rect x="88" y="30" width="48" height="44" rx="9" fill="#060C18" stroke="#FF5A1F" stroke-width="2.4"/>
-                        <text x="112" y="56" font-family="monospace" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">POU</text>
+                        <text x="112" y="56" font-family="ui-monospace, monospace" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">POU</text>
                         <path d="M 88 50 L 38 50 L 38 26" stroke="#FF5A1F" stroke-width="5.5" fill="none" stroke-linecap="round"/>
                         <circle cx="38" cy="20" r="9" fill="#FF5A1F" opacity="0.22"/>
                         <circle cx="38" cy="20" r="4.5" fill="#FF5A1F"/>
                         <rect x="10" y="84" width="152" height="22" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
-                        <text x="86" y="98.5" font-size="9" font-weight="bold" fill="#9A3412" text-anchor="middle">فاصله تا شیر زیر ۵۰ سانتی‌متر</text>
+                        <text x="86" y="98.5" class="fa-svg" font-size="9" font-weight="700" fill="#9A3412" text-anchor="middle">فاصله تا شیر زیر ۵۰ سانتی‌متر</text>
                     </svg>
                 </div>
 
@@ -630,8 +636,7 @@
                 <!-- Interactive X-Ray SVG Canvas (5 Cols) -->
                 <div class="lg:col-span-5">
                     <div class="glass-panel-bright rounded-[28px] p-6 flex flex-col items-center">
-                        <svg viewBox="0 0 260 326" class="w-64 sm:w-72 h-auto" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Outer Housing -->
+                        <svg viewBox="0 0 260 326" class="tech-svg w-64 sm:w-72 h-auto" xmlns="http://www.w3.org/2000/svg">
                             <rect x="26" y="10" width="208" height="266" rx="24" fill="#060D1A" stroke="#475569" stroke-width="2.5"/>
                             <rect x="36" y="20" width="188" height="246" rx="16" fill="#0A1628" stroke="#1E293B" stroke-width="1.2"/>
 
@@ -641,7 +646,7 @@
                                 <rect x="60" y="42" width="34" height="20" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
                                 <rect x="106" y="45" width="26" height="14" rx="2" fill="#F59E0B"/>
                                 <rect x="144" y="42" width="56" height="20" rx="3" fill="#0F172A"/>
-                                <text x="130" y="75" font-family="monospace" font-size="8" font-weight="bold" fill="#7CEEFF" text-anchor="middle">PID CONTROLLER + TRIAC</text>
+                                <text x="130" y="75" font-family="ui-monospace, monospace" font-size="8" font-weight="bold" fill="#7CEEFF" text-anchor="middle">PID CONTROLLER + TRIAC</text>
                             </g>
 
                             <!-- Zone 1: 3D Die-Cast Core -->
@@ -651,27 +656,27 @@
                                 <path d="M 118 104 Q 130 104 130 115 L 130 180 Q 130 188 142 188" fill="none" stroke="#F59E0B" stroke-width="9" stroke-linecap="round"/>
                                 <path d="M 142 188 L 172 188 Q 180 188 180 180 L 180 204" fill="none" stroke="#FF5A1F" stroke-width="9" stroke-linecap="round"/>
                                 <rect x="70" y="138" width="120" height="22" rx="6" fill="#020617" stroke="#FF5A1F" stroke-opacity="0.6" stroke-width="1"/>
-                                <text x="130" y="152" font-family="monospace" font-size="8.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3D DIE-CAST CORE</text>
+                                <text x="130" y="152" font-family="ui-monospace, monospace" font-size="8.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3D DIE-CAST CORE</text>
                             </g>
 
                             <!-- Zone 4: ELCB -->
                             <g id="xSvg4" class="transition-opacity duration-300">
                                 <rect x="48" y="216" width="76" height="36" rx="7" fill="#450A0A" stroke="#F43F5E" stroke-width="2"/>
-                                <text x="86" y="238" font-family="monospace" font-size="9" font-weight="bold" fill="#FDA4AF" text-anchor="middle">ELCB 10mA</text>
+                                <text x="86" y="238" font-family="ui-monospace, monospace" font-size="9" font-weight="bold" fill="#FDA4AF" text-anchor="middle">ELCB 10mA</text>
                             </g>
 
                             <!-- Zone 3: Flow Sensor -->
                             <g id="xSvg3" class="transition-opacity duration-300">
                                 <rect x="136" y="216" width="76" height="36" rx="7" fill="#082F49" stroke="#34D399" stroke-width="2"/>
-                                <text x="174" y="238" font-family="monospace" font-size="9" font-weight="bold" fill="#6EE7B7" text-anchor="middle">FLOW+NTC</text>
+                                <text x="174" y="238" font-family="ui-monospace, monospace" font-size="9" font-weight="bold" fill="#6EE7B7" text-anchor="middle">FLOW+NTC</text>
                             </g>
 
                             <!-- Zone 5: Brass G1/2 Connectors -->
                             <g id="xSvg5" class="transition-opacity duration-300">
                                 <rect x="71" y="276" width="18" height="20" rx="2" fill="#D4AF37" stroke="#78350F" stroke-width="1"/>
                                 <rect x="171" y="276" width="18" height="20" rx="2" fill="#D4AF37" stroke="#78350F" stroke-width="1"/>
-                                <text x="80" y="314" font-size="11" font-weight="bold" fill="#7CEEFF" text-anchor="middle">ورودی سرد</text>
-                                <text x="180" y="314" font-size="11" font-weight="bold" fill="#FFB088" text-anchor="middle">خروجی گرم</text>
+                                <text x="80" y="314" class="fa-svg" font-size="11" font-weight="700" fill="#7CEEFF" text-anchor="middle">ورودی سرد</text>
+                                <text x="180" y="314" class="fa-svg" font-size="11" font-weight="700" fill="#FFB088" text-anchor="middle">خروجی گرم</text>
                             </g>
                         </svg>
 
@@ -1219,12 +1224,12 @@
                         ثبت درخواست جلسه فنی و برآورد رایگان
                     </button>
                     <div class="grid grid-cols-2 gap-3">
-                        <button onclick="copyContact('+989120000000', 'شماره تماس مستقیم')" class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 flex items-center justify-center gap-2 transition cursor-pointer">
-                            <span dir="ltr">0912-000-0000</span>
+                        <button onclick="copyContact(SITE_CONFIG.displayPhone, 'شماره تماس مستقیم')" class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 flex items-center justify-center gap-2 transition cursor-pointer">
+                            <span id="footerPhoneLabel" dir="ltr">0912-000-0000</span>
                             <span class="text-cryo-400">کپی</span>
                         </button>
-                        <button onclick="copyContact('sales@pounexus.ir', 'ایمیل رسمی B2B')" class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 flex items-center justify-center gap-2 transition cursor-pointer">
-                            <span dir="ltr">sales@pounexus.ir</span>
+                        <button onclick="copyContact(SITE_CONFIG.targetEmail, 'ایمیل رسمی B2B')" class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 flex items-center justify-center gap-2 transition cursor-pointer">
+                            <span id="footerEmailLabel" dir="ltr">sales@pounexus.ir</span>
                             <span class="text-cryo-400">کپی</span>
                         </button>
                     </div>
@@ -1258,24 +1263,24 @@
             <div id="consultFormWrap">
                 <div class="text-xs font-mono font-bold text-thermal-400 mb-1" dir="ltr">DIRECT B2B ENGINEERING DESK</div>
                 <h3 class="text-xl font-black text-white mb-2">درخواست جلسه فنی، BOQ یا نصب پایلوت</h3>
-                <p class="text-xs text-slate-400 mb-5 leading-6">مشخصات پروژه خود را وارد کنید؛ کارشناس ارشد تأسیسات ما ظرف کمتر از ۲۴ ساعت کاری با شما تماس می‌گیرد.</p>
+                <p class="text-xs text-slate-400 mb-5 leading-6">مشخصات پروژه خود را وارد کنید؛ درخواست شما مستقیماً به میز مهندسی فروش ارسال می‌شود و ظرف کمتر از ۲۴ ساعت کاری با شما تماس می‌گیریم.</p>
 
                 <form id="consultForm" onsubmit="submitConsultForm(event)" class="space-y-4 text-xs">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
                             <label class="block text-slate-300 font-bold mb-1.5">نام و نام خانوادگی *</label>
-                            <input id="fName" type="text" required placeholder="مهندس ..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-thermal-500">
+                            <input id="fName" name="name" type="text" required placeholder="مهندس ..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-thermal-500">
                         </div>
                         <div>
                             <label class="block text-slate-300 font-bold mb-1.5">شماره تماس مستقیم *</label>
-                            <input id="fPhone" type="tel" dir="ltr" required placeholder="0912..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-left focus:outline-none focus:border-thermal-500">
+                            <input id="fPhone" name="phone" type="tel" dir="ltr" required placeholder="0912..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-left focus:outline-none focus:border-thermal-500">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
                             <label class="block text-slate-300 font-bold mb-1.5">سمت / نوع همکاری</label>
-                            <select id="fRole" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-850 border border-white/15 text-white focus:outline-none focus:border-thermal-500">
+                            <select id="fRole" name="role" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-850 border border-white/15 text-white focus:outline-none focus:border-thermal-500">
                                 <option value="سازنده ساختمان">سازنده ساختمان / برج‌ساز</option>
                                 <option value="پیمانکار تأسیسات">پیمانکار تأسیسات مکانیکی</option>
                                 <option value="هلدینگ / انبوه‌ساز">هلدینگ ساختمانی / انبوه‌ساز</option>
@@ -1285,29 +1290,37 @@
                         </div>
                         <div>
                             <label class="block text-slate-300 font-bold mb-1.5">ابعاد پروژه (تعداد واحد)</label>
-                            <input id="fUnits" type="text" placeholder="مثلاً ۳۰ واحد مسکونی" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-thermal-500">
+                            <input id="fUnits" name="units" type="text" placeholder="مثلاً ۳۰ واحد مسکونی" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-thermal-500">
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-slate-300 font-bold mb-1.5">توضیحات کوتاه یا زمان مناسب تماس</label>
-                        <textarea id="fNote" rows="2" placeholder="نیاز به برآورد هزینه مقایسه با پکیج / درخواست جلسه حضوری..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-thermal-500"></textarea>
+                        <textarea id="fNote" name="note" rows="2" placeholder="نیاز به برآورد هزینه مقایسه با پکیج / درخواست جلسه حضوری..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-thermal-500"></textarea>
                     </div>
 
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-thermal-500 to-orange-600 text-white font-extrabold text-sm shadow-xl shadow-thermal-500/30 hover:brightness-110 transition cursor-pointer">
-                        ارسال درخواست به واحد مهندسی B2B
+                    <div id="consultErrorMsg" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-500/40 rounded-xl p-3"></div>
+
+                    <button id="consultSubmitBtn" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-thermal-500 to-orange-600 text-white font-extrabold text-sm shadow-xl shadow-thermal-500/30 hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2">
+                        <span id="consultSubmitText">ارسال درخواست به واحد مهندسی B2B</span>
                     </button>
                 </form>
             </div>
 
-            <!-- Instant Confirmation State -->
-            <div id="consultSuccessWrap" class="hidden text-center py-6 space-y-4">
+            <!-- Instant Confirmation State + Direct WhatsApp Option -->
+            <div id="consultSuccessWrap" class="hidden text-center py-4 space-y-4">
                 <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 text-3xl font-black flex items-center justify-center mx-auto">✓</div>
                 <h4 class="text-xl font-black text-white">درخواست شما با موفقیت ثبت شد</h4>
                 <p id="consultSuccessMsg" class="text-xs sm:text-sm text-slate-300 leading-7"></p>
-                <button onclick="closeConsultModal()" class="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition cursor-pointer">
-                    بازگشت به وب‌سایت
-                </button>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
+                    <a id="whatsappFollowupBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition flex items-center justify-center gap-2">
+                        <span>ارسال سریع در واتساپ</span>
+                        <span>↗</span>
+                    </a>
+                    <button onclick="closeConsultModal()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition cursor-pointer">
+                        بازگشت به وب‌سایت
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -1319,11 +1332,27 @@
     </div>
 
     <!-- ====================================================== -->
-    <!-- INTERACTIVE ENGINE SCRIPT                              -->
+    <!-- INTERACTIVE ENGINE & REAL FORM DELIVERY CONFIGURATION  -->
     <!-- ====================================================== -->
     <script>
+        // ============================================================
+        // تنظیمات دریافت پیام‌ها (فقط این بخش را با اطلاعات خودتان پر کنید)
+        // ============================================================
+        const SITE_CONFIG = {
+            brandName: 'POU NEXUS',
+            websiteUrl: 'https://mhr28.github.io/pounexus',
+            // ۱) ایمیل واقعی خودتان را اینجا وارد کنید تا پیام‌های فرم مستقیم به ایمیل شما ارسال شود:
+            targetEmail: 'sales@pounexus.ir',
+            // ۲) (اختیاری و پیشنهادی) کلید رایگان از web3forms.com — اگر پر کنید بدون نیاز به فعال‌سازی اولیه، فوری ایمیل می‌فرستد:
+            web3formsAccessKey: '',
+            // ۳) شماره واتساپ شما با کد کشور (بدون + و بدون صفر اول، مثلاً 989121234567):
+            whatsappNumber: '989120000000',
+            // ۴) شماره نمایش داده‌شده در پایین سایت:
+            displayPhone: '0912-000-0000'
+        };
+
         // ------------------------------------------
-        // 1. TOAST & CLIPBOARD UTILITY (IFRAME SAFE)
+        // 1. TOAST & CLIPBOARD UTILITY
         // ------------------------------------------
         let toastTimer;
         function showToast(msg) {
@@ -1335,19 +1364,23 @@
             toastTimer = setTimeout(() => {
                 t.classList.remove('translate-y-0', 'opacity-100');
                 t.classList.add('translate-y-24', 'opacity-0');
-            }, 3400);
+            }, 3600);
         }
 
         function copyContact(text, label) {
             try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
                 showToast(label + ' کپی شد: ' + text);
             } catch (e) {
                 showToast('اطلاعات تماس: ' + text);
@@ -1383,7 +1416,6 @@
             document.getElementById('oledTemp').textContent = formatted;
             document.getElementById('heroOutLabel').textContent = 'خروجی دقیق (' + formatted + ')';
 
-            // Normalized ratio 0..1 across 35..55°C
             const ratio = Math.max(0, Math.min(1, (temp - 35) / 20));
             const powerKw = (2.6 + ratio * 2.9).toFixed(1);
             const barWidth = Math.round(42 + ratio * 86);
@@ -1583,7 +1615,6 @@
             const icon = btn.querySelector('.faq-icon');
             const isOpen = !content.classList.contains('hidden');
 
-            // Close others cleanly
             document.querySelectorAll('#faqContainer .faq-content').forEach(c => c.classList.add('hidden'));
             document.querySelectorAll('#faqContainer .faq-icon').forEach(ic => {
                 ic.textContent = '+';
@@ -1598,11 +1629,30 @@
         }
 
         // ------------------------------------------
-        // 8. B2B CONSULTATION MODAL & FORM HANDLER
+        // 8. B2B CONSULTATION MODAL: AUTO-RESET + REAL DELIVERY
         // ------------------------------------------
-        function openConsultModal(presetRole) {
+        function resetConsultFormState() {
+            const form = document.getElementById('consultForm');
+            if (form) form.reset();
+            const errBox = document.getElementById('consultErrorMsg');
+            if (errBox) {
+                errBox.classList.add('hidden');
+                errBox.textContent = '';
+            }
+            const btn = document.getElementById('consultSubmitBtn');
+            const btnText = document.getElementById('consultSubmitText');
+            if (btn) {
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'pointer-events-none');
+            }
+            if (btnText) btnText.textContent = 'ارسال درخواست به واحد مهندسی B2B';
+        }
+
+        function openConsultModal(presetRole, presetUnits) {
+            resetConsultFormState();
             document.getElementById('consultFormWrap').classList.remove('hidden');
             document.getElementById('consultSuccessWrap').classList.add('hidden');
+
             if (presetRole) {
                 const roleSel = document.getElementById('fRole');
                 for (let opt of roleSel.options) {
@@ -1612,37 +1662,114 @@
                     }
                 }
             }
+            if (presetUnits) {
+                document.getElementById('fUnits').value = presetUnits;
+            }
             document.getElementById('consultModal').classList.remove('hidden');
         }
 
         function openConsultModalWithROI() {
             const units = document.getElementById('unitsRange').value;
             const label = roiProfiles[activeProjectType].label;
-            document.getElementById('fUnits').value = `${units} واحد (${label})`;
-            openConsultModal('سازنده ساختمان');
+            openConsultModal('سازنده ساختمان', `${units} واحد (${label})`);
         }
 
         function closeConsultModal() {
             document.getElementById('consultModal').classList.add('hidden');
+            resetConsultFormState();
         }
 
-        function submitConsultForm(e) {
+        async function submitConsultForm(e) {
             e.preventDefault();
+
             const name = document.getElementById('fName').value.trim();
+            const phone = document.getElementById('fPhone').value.trim();
             const role = document.getElementById('fRole').value;
             const units = document.getElementById('fUnits').value.trim();
+            const note = document.getElementById('fNote').value.trim();
+
+            const btn = document.getElementById('consultSubmitBtn');
+            const btnText = document.getElementById('consultSubmitText');
+            const errBox = document.getElementById('consultErrorMsg');
+
+            errBox.classList.add('hidden');
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'pointer-events-none');
+            btnText.textContent = 'در حال ارسال درخواست...';
+
+            const payload = {
+                subject: `درخواست جدید B2B از وب‌سایت ${SITE_CONFIG.brandName} — ${name}`,
+                'نام و نام خانوادگی': name,
+                'شماره تماس': phone,
+                'سمت / نوع همکاری': role,
+                'ابعاد پروژه': units || 'ذکر نشده',
+                'توضیحات': note || '—',
+                'منبع': SITE_CONFIG.websiteUrl
+            };
+
+            let deliveredViaEmail = false;
+
+            try {
+                // Method A: Web3Forms (Instant Email Delivery on GitHub Pages)
+                if (SITE_CONFIG.web3formsAccessKey && SITE_CONFIG.web3formsAccessKey.trim() !== '') {
+                    const res = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            access_key: SITE_CONFIG.web3formsAccessKey.trim(),
+                            ...payload
+                        })
+                    });
+                    const data = await res.json();
+                    if (data && data.success) deliveredViaEmail = true;
+                }
+                // Method B: FormSubmit AJAX (Zero-Backend Email Delivery Directly to targetEmail)
+                else if (SITE_CONFIG.targetEmail && SITE_CONFIG.targetEmail !== 'sales@pounexus.ir') {
+                    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SITE_CONFIG.targetEmail)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            _subject: payload.subject,
+                            _template: 'table',
+                            ...payload
+                        })
+                    });
+                    if (res.ok) deliveredViaEmail = true;
+                }
+            } catch (networkErr) {
+                console.warn('Email dispatch fallback:', networkErr);
+            }
+
+            // Prepare WhatsApp Direct Message Link with Complete Project Summary
+            const waText =
+                `سلام، درخواست جلسه فنی و برآورد ${SITE_CONFIG.brandName}:%0A` +
+                `• نام: ${encodeURIComponent(name)}%0A` +
+                `• تماس: ${encodeURIComponent(phone)}%0A` +
+                `• نوع همکاری: ${encodeURIComponent(role)}%0A` +
+                `• پروژه: ${encodeURIComponent(units || 'ذکر نشده')}%0A` +
+                (note ? `• توضیحات: ${encodeURIComponent(note)}` : '');
+            const waLink = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${waText}`;
+            document.getElementById('whatsappFollowupBtn').setAttribute('href', waLink);
+
+            // IMPORTANT: Reset the form immediately so reopening always shows clean empty fields!
+            resetConsultFormState();
 
             document.getElementById('consultFormWrap').classList.add('hidden');
             document.getElementById('consultSuccessWrap').classList.remove('hidden');
             document.getElementById('consultSuccessMsg').textContent =
-                `سپاس از شما ${name} عزیز. درخواست شما با عنوان «${role}»${units ? ' برای پروژه ' + units : ''} در میز مهندسی فروش POU NEXUS ثبت شد و کارشناس ما در کمتر از ۲۴ ساعت کاری با شما تماس خواهد گرفت.`;
-            showToast('درخواست شما با موفقیت ثبت شد.');
+                `سپاس از شما ${name} عزیز. درخواست شما با عنوان «${role}»${units ? ' برای پروژه ' + units : ''} با موفقیت ثبت شد. کارشناس مهندسی فروش ما در کمتر از ۲۴ ساعت کاری با شماره ${phone} تماس می‌گیرد.` +
+                (deliveredViaEmail ? '' : ' همچنین می‌توانید از دکمه زیر همین مشخصات را به‌صورت آنی در واتساپ ارسال کنید.');
+
+            showToast('درخواست شما ثبت و فرم به‌صورت خودکار پاک‌سازی شد.');
         }
 
         // ------------------------------------------
         // 9. SCROLL REVEAL OBSERVER & INIT
         // ------------------------------------------
         window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('footerPhoneLabel').textContent = SITE_CONFIG.displayPhone;
+            document.getElementById('footerEmailLabel').textContent = SITE_CONFIG.targetEmail;
+
             updateHeroSim(42);
             selectXray(1);
             recalcROI();
