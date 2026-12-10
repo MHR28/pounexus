@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POU NEXUS | نسل نوین آبگرمکن هوشمند نقطه‌ای ویژه صنعت ساختمان</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- World-Class High-Tech Persian Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['IBM Plex Sans Arabic', 'Vazirmatn', 'Tahoma', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#030712',
+                            900: '#060C18',
+                            850: '#0B1426',
+                            800: '#101D34',
+                            700: '#1A2C4A',
+                        },
+                        thermal: {
+                            600: '#EA580C',
+                            500: '#FF5A1F',
+                            400: '#FF7E47',
+                            300: '#FFB088',
+                        },
+                        cryo: {
+                            600: '#0284C7',
+                            500: '#00B4D8',
+                            400: '#00D4FF',
+                            300: '#7CEEFF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* =========================================================
+           GLOBAL HIGH-TECH DESIGN SYSTEM & MOTION PRIMITIVES
+           ========================================================= */
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            font-family: 'IBM Plex Sans Arabic', 'Vazirmatn', Tahoma, sans-serif;
+            background-color: #030712;
+            color: #F8FAFC;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Precision Architectural CAD Grids */
+        .hero-canvas {
+            background-color: #030712;
+            background-image:
+                radial-gradient(ellipse 60% 50% at 22% 35%, rgba(0, 212, 255, 0.14), transparent 70%),
+                radial-gradient(ellipse 55% 50% at 80% 25%, rgba(255, 90, 31, 0.16), transparent 70%),
+                linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+        }
+
+        .section-dark-grid {
+            background-color: #060C18;
+            background-image:
+                radial-gradient(circle at 85% 15%, rgba(255, 90, 31, 0.10), transparent 40%),
+                radial-gradient(circle at 12% 85%, rgba(0, 212, 255, 0.10), transparent 42%),
+                linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        .section-light-grid {
+            background-color: #F8FAFC;
+            background-image:
+                linear-gradient(rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Glassmorphic Surfaces & Crisp Light Edges */
+        .glass-panel {
+            background: rgba(13, 24, 44, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .glass-panel-bright {
+            background: linear-gradient(155deg, rgba(20, 34, 60, 0.85) 0%, rgba(8, 16, 32, 0.92) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.6);
+        }
+
+        .bento-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 24px 50px -18px rgba(2, 8, 23, 0.18);
+        }
+
+        /* Gradient Typography */
+        .text-gradient-hero {
+            background: linear-gradient(125deg, #FFFFFF 0%, #FFE0D1 45%, #FF6B35 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-cryo {
+            background: linear-gradient(125deg, #E0F9FF 0%, #38BDF8 55%, #00D4FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* SVG Flow Animations */
+        @keyframes flowStream {
+            from { stroke-dashoffset: 36; }
+            to { stroke-dashoffset: 0; }
+        }
+        .animate-flow-cold {
+            stroke-dasharray: 8 10;
+            animation: flowStream 1.15s linear infinite;
+        }
+        .animate-flow-hot {
+            stroke-dasharray: 8 10;
+            animation: flowStream 0.8s linear infinite;
+        }
+
+        @keyframes pulseBeacon {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            70% { transform: scale(1.6); opacity: 0; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        .beacon-ring {
+            animation: pulseBeacon 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Precision Range Sliders */
+        input[type="range"].nexus-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 7px;
+            border-radius: 999px;
+            background: linear-gradient(270deg, #00D4FF 0%, #F59E0B 55%, #FF5A1F 100%);
+            outline: none;
+        }
+        input[type="range"].nexus-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 4px solid #FF5A1F;
+            box-shadow: 0 0 18px rgba(255, 90, 31, 0.75);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].nexus-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Navbar Scrolled State */
+        .nav-scrolled {
+            background: rgba(3, 7, 18, 0.88) !important;
+            border-bottom-color: rgba(255, 255, 255, 0.10) !important;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-thermal-500 selection:text-white">
+
+    <!-- ====================================================== -->
+    <!-- FLOATING WORLD-CLASS GLASS NAVBAR                      -->
+    <!-- ====================================================== -->
+    <header id="mainNavbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-obsidian-950/60 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+            <!-- Brand Identity -->
+            <a href="#top" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-thermal-500 via-orange-600 to-amber-500 flex items-center justify-center shadow-lg shadow-thermal-500/30 group-hover:scale-105 transition">
+                    <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="text-base font-black text-white tracking-tight flex items-center gap-1.5">
+                        <span>POU NEXUS</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-cryo-400"></span>
+                    </div>
+                    <div class="text-[10.5px] text-slate-400 font-medium hidden sm:block">نسل نوین تأسیسات آب گرم ساختمان</div>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-1 text-[13px] font-semibold text-slate-300">
+                <a href="#breakthrough" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-white/5 transition">چرا POU؟</a>
+                <a href="#xray-lab" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-white/5 transition">کالبدشکافی فناوری</a>
+                <a href="#heating-solution" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-white/5 transition">چالش پکیج و شوفاژ</a>
+                <a href="#roi-calculator" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-white/5 transition">محاسبه‌گر پروژه</a>
+                <a href="#capacity" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-white/5 transition">تولید ۹۰ روزه و ظرفیت</a>
+                <a href="#faq" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-white/5 transition">سوالات فنی</a>
+            </nav>
+
+            <!-- Primary Action & Mobile Menu Trigger -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="openConsultModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-l from-thermal-500 to-orange-600 text-white shadow-lg shadow-thermal-500/30 hover:brightness-110 active:scale-[0.98] transition cursor-pointer">
+                    <span>درخواست پایلوت و جلسه فنی</span>
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                </button>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="باز کردن منو" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div id="mobileDrawer" class="hidden lg:hidden bg-obsidian-900/98 backdrop-blur-2xl border-t border-white/10 px-5 py-5 space-y-2">
+            <a href="#breakthrough" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/5">چرا POU؟</a>
+            <a href="#xray-lab" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/5">کالبدشکافی فناوری و مدل‌ها</a>
+            <a href="#heating-solution" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/5">پاسخ به چالش پکیج و شوفاژ</a>
+            <a href="#roi-calculator" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/5">محاسبه‌گر سودآوری پروژه</a>
+            <a href="#capacity" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/5">آمادگی تولید ۹۰ روزه و ظرفیت</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/5">سوالات متداول فنی</a>
+            <div class="pt-3 border-t border-white/10">
+                <button onclick="toggleMobileMenu(); openConsultModal();" class="w-full py-3 rounded-xl text-sm font-extrabold bg-gradient-to-l from-thermal-500 to-orange-600 text-white shadow-lg">
+                    رزرو نصب پایلوت و جلسه فنی B2B
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ====================================================== -->
+    <!-- HERO SECTION: CINEMATIC FULL-BLEED PRODUCT STAGE       -->
+    <!-- ====================================================== -->
+    <section id="top" class="hero-canvas relative min-h-[94vh] flex flex-col justify-between pt-28 sm:pt-32 pb-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+                <!-- Right Column: Flagship Keynote Typography (7 Cols) -->
+                <div class="lg:col-span-7 space-y-7 relative z-10">
+                    <!-- Live Status Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-md">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="beacon-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                        </span>
+                        <span class="text-xs font-bold text-slate-200">آماده تولید صنعتی ظرف ۹۰ روز | ویژه سازندگان و پیمانکاران</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl xl:text-[58px] font-black leading-[1.24] tracking-tight">
+                        <span class="text-white block">تأسیسات آب گرم،</span>
+                        <span class="text-gradient-hero block mt-1">از نو مهندسی شد.</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-8 max-w-2xl font-normal">
+                        با <strong class="text-white font-bold">آبگرمکن هوشمند نقطه‌ای (POU NEXUS)</strong>، لوله‌کشی پرهزینه رفت‌وبرگشت، فضای موتورخانه و چرخه اتلاف انرژی را برای همیشه حذف کنید. آب گرم دقیق، آنی و ایمن—درست در ۵۰ سانتی‌متری هر شیر مصرف.
+                    </p>
+
+                    <!-- Primary & Secondary Conversion CTAs -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                        <a href="#roi-calculator" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-l from-thermal-500 to-orange-600 text-white font-extrabold text-sm shadow-2xl shadow-thermal-500/35 hover:brightness-110 hover:-translate-y-0.5 transition">
+                            <span>محاسبه سود و صرفه‌جویی پروژه شما</span>
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                            </svg>
+                        </a>
+                        <a href="#xray-lab" class="inline-flex items-center gap-2.5 px-6 py-4 rounded-2xl bg-white/[0.06] border border-white/15 text-white font-bold text-sm hover:bg-white/10 hover:-translate-y-0.5 transition backdrop-blur-md">
+                            <svg class="w-4 h-4 text-cryo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                            </svg>
+                            <span>کالبدشکافی فناوری (X-Ray)</span>
+                        </a>
+                    </div>
+
+                    <!-- Micro Engineering Proof Pills -->
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-slate-400 font-semibold">
+                        <span class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span> استاندارد ایمنی IEC 60335-2-35</span>
+                        <span class="flex items-center gap-1.5"><span class="text-cryo-400">✓</span> جداسازی ۱۰۰٪ آب و برق</span>
+                        <span class="flex items-center gap-1.5"><span class="text-thermal-400">✓</span> ظرفیت تا ۳,۰۰۰ دستگاه در ماه</span>
+                    </div>
+                </div>
+
+                <!-- Left Column: Live Interactive Flagship Product Stage (5 Cols) -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="relative w-full max-w-[420px]">
+                        <!-- Dynamic Ambient Thermal/Cryo Halo -->
+                        <div id="heroAmbientGlow" class="absolute -inset-6 rounded-full blur-3xl opacity-70 transition-all duration-500 pointer-events-none" style="background: radial-gradient(circle, rgba(255,90,31,0.32) 0%, rgba(0,212,255,0.18) 55%, transparent 75%);"></div>
+
+                        <!-- Ultra-Sharp Flagship SVG Hardware -->
+                        <svg viewBox="0 0 400 410" class="relative w-full h-auto drop-shadow-[0_32px_60px_rgba(0,0,0,0.9)]" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="heroBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#1E293B"/>
+                                    <stop offset="48%" stop-color="#0C1424"/>
+                                    <stop offset="100%" stop-color="#030712"/>
+                                </linearGradient>
+                                <linearGradient id="heroBezel" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#CBD5E1"/>
+                                    <stop offset="45%" stop-color="#334155"/>
+                                    <stop offset="100%" stop-color="#64748B"/>
+                                </linearGradient>
+                                <linearGradient id="heroGloss" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="rgba(255,255,255,0.14)"/>
+                                    <stop offset="42%" stop-color="rgba(255,255,255,0.02)"/>
+                                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                                </linearGradient>
+                                <linearGradient id="heroSpectrum" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#00D4FF"/>
+                                    <stop offset="50%" stop-color="#F59E0B"/>
+                                    <stop offset="100%" stop-color="#FF5A1F"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Precision Telemetry Rings -->
+                            <circle cx="200" cy="176" r="168" fill="none" stroke="rgba(0,212,255,0.15)" stroke-width="1" stroke-dasharray="4 6"/>
+                            <circle cx="200" cy="176" r="134" fill="none" stroke="rgba(255,90,31,0.22)" stroke-width="1.2"/>
+                            <path d="M 16 26 L 16 12 L 30 12 M 384 26 L 384 12 L 370 12 M 16 336 L 16 350 L 30 350 M 384 336 L 384 350 L 370 350" fill="none" stroke="rgba(148,163,184,0.32)" stroke-width="1.4"/>
+
+                            <!-- Animated Cold Water Inlet -->
+                            <path d="M 154 294 L 154 348 L 56 348" fill="none" stroke="#0C4A6E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M 56 348 L 154 348 L 154 294" fill="none" stroke="#00D4FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="animate-flow-cold"/>
+                            <text x="86" y="382" font-size="11.5" font-weight="bold" fill="#7CEEFF" text-anchor="middle">ورودی آب سرد (۱۵°C)</text>
+
+                            <!-- Animated Hot Water Outlet -->
+                            <path d="M 246 294 L 246 348 L 344 348" fill="none" stroke="#7C2D12" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path id="heroHotStream" d="M 246 294 L 246 348 L 344 348" fill="none" stroke="#FF5A1F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="animate-flow-hot"/>
+                            <text id="heroOutLabel" x="314" y="382" font-size="11.5" font-weight="bold" fill="#FFB088" text-anchor="middle">خروجی دقیق (42.0°C)</text>
+
+                            <!-- Main Matte-Titanium Hardware Unit -->
+                            <rect x="108" y="34" width="184" height="252" rx="26" fill="url(#heroBody)" stroke="url(#heroBezel)" stroke-width="2.5"/>
+                            <path d="M 134 36 L 266 36 Q 290 36 290 60 L 290 156 L 110 214 L 110 60 Q 110 36 134 36 Z" fill="url(#heroGloss)"/>
+
+                            <!-- Smart OLED Telemetry Display -->
+                            <rect x="128" y="58" width="144" height="68" rx="14" fill="#020617" stroke="#00D4FF" stroke-opacity="0.48" stroke-width="1.5"/>
+                            <text x="139" y="74" font-family="monospace" font-size="8" fill="#67E8F9">PID AUTO</text>
+                            <circle cx="258" cy="71.5" r="3" fill="#4ADE80"/>
+                            <text x="250" y="74" font-family="monospace" font-size="8" fill="#4ADE80" text-anchor="end">ELCB OK</text>
+                            <text id="oledTemp" x="200" y="109" font-family="monospace, sans-serif" font-size="29" font-weight="bold" fill="#FFFFFF" text-anchor="middle">42.0°C</text>
+
+                            <!-- Dynamic Modulation Power Bar -->
+                            <rect x="136" y="140" width="128" height="6" rx="3" fill="#1E293B"/>
+                            <rect id="oledPowerBar" x="136" y="140" width="84" height="6" rx="3" fill="url(#heroSpectrum)"/>
+
+                            <!-- Precision Tactile Touch Ring -->
+                            <circle cx="200" cy="212" r="46" fill="#0B1322" stroke="#334155" stroke-width="2"/>
+                            <circle id="heroDialArc" cx="200" cy="212" r="35" fill="#040812" stroke="url(#heroSpectrum)" stroke-width="3.8" stroke-dasharray="145 75" stroke-linecap="round"/>
+                            <path id="heroFlame" d="M 200 194 C 208 205, 211 213, 200 227 C 189 213, 192 205, 200 194 Z" fill="#FF5A1F"/>
+                            <circle cx="200" cy="214" r="3.8" fill="#FFF7ED"/>
+
+                            <!-- CNC Brass Ports -->
+                            <rect x="145" y="286" width="18" height="14" rx="2" fill="#D4AF37" stroke="#78350F" stroke-width="1"/>
+                            <rect x="237" y="286" width="18" height="14" rx="2" fill="#D4AF37" stroke="#78350F" stroke-width="1"/>
+
+                            <!-- Callouts Outside Chassis -->
+                            <line x1="96" y1="88" x2="108" y2="88" stroke="#00D4FF" stroke-width="1.2" stroke-dasharray="2 2"/>
+                            <g transform="translate(4, 73)">
+                                <rect width="92" height="30" rx="9" fill="#070E1A" stroke="#00D4FF" stroke-opacity="0.6" stroke-width="1.2"/>
+                                <text x="46" y="19" font-size="9.5" font-weight="bold" fill="#7CEEFF" text-anchor="middle">جداسازی آب و برق</text>
+                            </g>
+
+                            <line x1="292" y1="212" x2="304" y2="212" stroke="#FF5A1F" stroke-width="1.2" stroke-dasharray="2 2"/>
+                            <g transform="translate(304, 197)">
+                                <rect width="90" height="30" rx="9" fill="#070E1A" stroke="#FF5A1F" stroke-opacity="0.65" stroke-width="1.2"/>
+                                <text x="45" y="19" font-size="9.5" font-weight="bold" fill="#FFB088" text-anchor="middle">حفاظت IPX4</text>
+                            </g>
+                        </svg>
+
+                        <!-- Interactive Live PID Temperature Simulator Console -->
+                        <div class="glass-panel-bright rounded-2xl p-4 mt-1 space-y-3">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-bold text-slate-200 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-thermal-500"></span>
+                                    تست زنده کنترل دمای هوشمند PID
+                                </span>
+                                <span id="simStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                                    مصرف بهینه: ۳.۹ kW | ضدسوختگی
+                                </span>
+                            </div>
+                            <input id="heroTempSlider" type="range" min="35" max="55" step="0.5" value="42" oninput="updateHeroSim(this.value)" class="nexus-slider w-full cursor-pointer">
+                            <div class="flex items-center justify-between text-[11px] text-slate-400 font-semibold">
+                                <button onclick="setHeroPreset(38)" class="hover:text-cryo-300 transition cursor-pointer">۳۸° شستشو</button>
+                                <button onclick="setHeroPreset(42)" class="text-amber-300 font-bold hover:text-amber-200 transition cursor-pointer">۴۲° دوش ایده‌آل</button>
+                                <button onclick="setHeroPreset(48.5)" class="hover:text-thermal-300 transition cursor-pointer">۴۸.۵° آشپزخانه</button>
+                                <button onclick="setHeroPreset(55)" class="hover:text-rose-300 transition cursor-pointer">۵۵° حداکثر</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Flagship Metrics Ribbon -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-12">
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y-0 sm:divide-x sm:divide-x-reverse divide-white/10">
+                <div class="text-center sm:px-4">
+                    <div class="text-2xl sm:text-3xl font-black text-thermal-400">۹۰ روز</div>
+                    <div class="text-xs text-slate-300 font-semibold mt-1">آمادگی کامل ساخت و تحویل صنعتی</div>
+                </div>
+                <div class="text-center sm:px-4">
+                    <div class="text-2xl sm:text-3xl font-black text-cryo-400">۴۴٪–</div>
+                    <div class="text-xs text-slate-300 font-semibold mt-1">کاهش متراژ لوله‌کشی و عایق پروژه</div>
+                </div>
+                <div class="text-center sm:px-4">
+                    <div class="text-2xl sm:text-3xl font-black text-emerald-400">۹۸.۴٪</div>
+                    <div class="text-xs text-slate-300 font-semibold mt-1">راندمان واقعی بدون اتلاف مسیر</div>
+                </div>
+                <div class="text-center sm:px-4">
+                    <div class="text-2xl sm:text-3xl font-black text-amber-300">&lt; ۲.۸ ثانیه</div>
+                    <div class="text-xs text-slate-300 font-semibold mt-1">تأمین آب گرم پایدار در نقطه مصرف</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 01: APPLE-STYLE BENTO SHOWCASE (WHY POU?)      -->
+    <!-- ====================================================== -->
+    <section id="breakthrough" class="section-light-grid text-obsidian-900 py-20 sm:py-28 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14 reveal">
+                <div class="text-xs font-black tracking-widest uppercase text-thermal-600 mb-2">01 // VALUE ENGINEERING</div>
+                <h2 class="text-3xl sm:text-4xl font-black text-obsidian-900 leading-tight">
+                    مهندسی ارزش در تأسیسات؛ <span class="text-thermal-600">سود خالص</span> مستقیم برای سازنده و آرامش برای ساکنین.
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-8 mt-4">
+                    روش‌های سنتی تأمین آب گرم، پروژه را درگیر لوله‌کشی سه‌گانه، عایق‌کاری، اشغال متراژ مفید و اتلاف دائمی انرژی می‌کنند. معماری نقطه‌ای (POU) چهار تحول بنیادین را هم‌زمان رقم می‌زند:
+                </p>
+            </div>
+
+            <!-- Asymmetric High-Tech Bento Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- BENTO 1 (Wide 7 Cols): Thermodynamic Precision (No Overheat + Mix Waste) -->
+                <div class="lg:col-span-7 bento-card bg-obsidian-900 text-white rounded-[28px] p-7 sm:p-8 border border-slate-800 flex flex-col justify-between relative overflow-hidden reveal">
+                    <div class="absolute top-0 left-0 w-72 h-72 bg-thermal-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="text-[11px] font-mono font-bold text-amber-300 tracking-wider">THERMODYNAMIC PRECISION</span>
+                            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">ضد رسوب + ایمنی ضدسوختگی</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-black leading-snug mb-3">
+                            پایان چرخه معیوب «داغ‌کردن تا مرز جوش و سردکردن مجدد با آب سرد»
+                        </h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-7 mb-6">
+                            در آبگرمکن‌های قدیمی و موتورخانه‌ها، آب برای جبران افت مسیر و کنترل باکتری مخزن تا دماهای <strong class="text-white">۶۵ تا ۸۰ درجه</strong> داغ می‌شود و مصرف‌کننده ناچار است در شیر مخلوط با آب سرد، همان انرژی مازاد را خنثی کند. در <strong class="text-emerald-300">POU NEXUS</strong> دمای مطلوب (مثلاً ۴۲ درجه) یک‌بار تنظیم شده و دقیقاً به همان اندازه انرژی مصرف می‌شود.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 relative z-10">
+                        <div class="rounded-2xl bg-rose-950/50 border border-rose-500/30 p-4">
+                            <div class="text-[11px] font-extrabold text-rose-300 mb-1.5">✕ سیستم‌های قدیمی (اتلاف مضاعف)</div>
+                            <div class="text-xs font-bold text-slate-200 leading-6">
+                                ۱۵°C ← <span class="text-rose-300">داغ‌کردن تا ۷۵°C (اتلاف + رسوب شدید)</span> ← اختلاط با آب سرد = ۴۲°C
+                            </div>
+                        </div>
+                        <div class="rounded-2xl bg-emerald-950/50 border border-emerald-500/40 p-4">
+                            <div class="text-[11px] font-extrabold text-emerald-300 mb-1.5">✓ سیستم هوشمند POU (مصرف دقیق)</div>
+                            <div class="text-xs font-bold text-slate-200 leading-6">
+                                ۱۵°C ← <span class="text-emerald-300">تنظیم یک‌باره PID روی ۴۲°C</span> (صفر گرمای مازاد و ضدسوختگی)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BENTO 2 (5 Cols): 1-Pipe Architecture Blueprint -->
+                <div class="lg:col-span-5 bento-card bg-white rounded-[28px] p-7 border-2 border-cryo-500/40 shadow-sm flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-mono font-bold text-cryo-600">1-PIPE ARCHITECTURE</span>
+                            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">۴۴٪ لوله کمتر</span>
+                        </div>
+                        <h3 class="text-xl font-black text-obsidian-900 mb-2">حذف کامل لوله رفت، برگشت و عایق</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-7 mb-4">
+                            تنها یک خط لوله آب سرد اجرا می‌شود و دستگاه در فاصله زیر ۵۰ سانتی‌متری شیر نصب می‌گردد؛ یعنی کاهش ۴۲٪ زمان اجرای تأسیسات مکانیکی.
+                        </p>
+                    </div>
+                    <svg viewBox="0 0 320 116" class="w-full h-auto bg-slate-50 rounded-2xl border border-slate-200" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="274" y="10" width="15" height="78" rx="4" fill="#0284C7"/>
+                        <text x="281" y="103" font-size="9" font-weight="bold" fill="#0369A1" text-anchor="middle">رایزر سرد</text>
+                        <path d="M 274 52 L 136 52" stroke="#0284C7" stroke-width="6.5" fill="none"/>
+                        <path d="M 274 52 L 136 52" stroke="#7DD3FC" stroke-width="2.5" fill="none" class="animate-flow-cold"/>
+                        <rect x="148" y="12" width="116" height="22" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1"/>
+                        <text x="206" y="26.5" font-size="9.5" font-weight="bold" fill="#166534" text-anchor="middle">فقط ۱ خط لوله آب سرد</text>
+                        <rect x="88" y="30" width="48" height="44" rx="9" fill="#060C18" stroke="#FF5A1F" stroke-width="2.4"/>
+                        <text x="112" y="56" font-family="monospace" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">POU</text>
+                        <path d="M 88 50 L 38 50 L 38 26" stroke="#FF5A1F" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="38" cy="20" r="9" fill="#FF5A1F" opacity="0.22"/>
+                        <circle cx="38" cy="20" r="4.5" fill="#FF5A1F"/>
+                        <rect x="10" y="84" width="152" height="22" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1"/>
+                        <text x="86" y="98.5" font-size="9" font-weight="bold" fill="#9A3412" text-anchor="middle">فاصله تا شیر زیر ۵۰ سانتی‌متر</text>
+                    </svg>
+                </div>
+
+                <!-- BENTO 3 (4 Cols): Sellable Space Unlocked -->
+                <div class="lg:col-span-4 bento-card bg-white rounded-[28px] p-7 border border-slate-200 shadow-sm reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                        </svg>
+                    </div>
+                    <div class="text-2xl font-black text-obsidian-900 mb-1">آزادسازی فضای مفید</div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-7">
+                        با حذف موتورخانه، پکیج بالکن و رادیاتورهای دیواری، متراژ قابل‌توجهی در معماری، پارکینگ و کابینت آزاد شده و مستقیماً ارزش فروش ملک را بالا می‌برد.
+                    </p>
+                </div>
+
+                <!-- BENTO 4 (4 Cols): Zero Gas / Zero Flue -->
+                <div class="lg:col-span-4 bento-card bg-white rounded-[28px] p-7 border border-slate-200 shadow-sm reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <div class="text-2xl font-black text-obsidian-900 mb-1">صفر دودکش و ایمنی مطلق</div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-7">
+                        عملکرد ۱۰۰٪ برقی بدون نیاز به دودکش دوجداره، ونت یا گازکشی اضافه؛ حذف کامل ریسک گازگرفتگی و مکمل بی‌رقیب پروژه‌های مجهز به VRF و داکت‌اسپلیت.
+                    </p>
+                </div>
+
+                <!-- BENTO 5 (4 Cols): Independent & Green Branding -->
+                <div class="lg:col-span-4 bento-card bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-[28px] p-7 shadow-lg reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-emerald-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                    <div class="text-2xl font-black mb-1">ساختمان سبز و مستقل</div>
+                    <p class="text-xs sm:text-sm text-emerald-50 leading-7">
+                        نجات صدها هزار لیتر آب در سال، حذف کامل شارژ و قطعی زنجیره‌ای موتورخانه و ایجاد یک امتیاز فروش مدرن و متمایز برای خریداران نهایی.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 02: INTERACTIVE HARDWARE X-RAY LAB & SERIES    -->
+    <!-- ====================================================== -->
+    <section id="xray-lab" class="section-dark-grid text-white py-20 sm:py-28 scroll-mt-16 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+                <div class="max-w-2xl">
+                    <div class="text-xs font-black tracking-widest uppercase text-cryo-400 mb-2">02 // HARDWARE X-RAY LAB</div>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">کالبدشکافی مهندسی در سطح استانداردهای اروپا</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-3 leading-7">
+                        روی هر ماژول کلیک کنید تا ساختار داخلی آن را در نمای X-Ray بررسی کنید. طراحی ماژولار، جداسازی کامل آب و برق و تعمیرپذیری زیر ۱۰ دقیقه.
+                    </p>
+                </div>
+                <span class="inline-flex items-center gap-2 text-xs font-mono font-bold px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-cryo-300 self-start md:self-auto" dir="ltr">
+                    3D DIE-CAST + SMART PID
+                </span>
+            </div>
+
+            <!-- Interactive X-Ray Split Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16 reveal">
+                <!-- Interactive Module Cards (7 Cols) -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button type="button" onclick="selectXray(1)" id="xCard1" class="text-right glass-panel rounded-2xl p-5 border-2 border-thermal-500 transition cursor-pointer hover:bg-white/[0.06]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-mono font-bold text-thermal-300" dir="ltr">01 // HEAT CORE</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-thermal-500"></span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-white">مبدل آلومینیوم دایکست ۳بعدی</h3>
+                        <p class="text-xs text-slate-300 leading-6 mt-1.5">مسیر عبور آب از جنس استیل ضدزنگ ۳۱۶ کاملاً مجزا از المنت حرارتی (جداسازی ۱۰۰٪ آب و برق)؛ ضدرسوب و با عمر کاری بالا.</p>
+                    </button>
+
+                    <button type="button" onclick="selectXray(2)" id="xCard2" class="text-right glass-panel rounded-2xl p-5 border border-white/10 transition cursor-pointer hover:bg-white/[0.06]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-mono font-bold text-cryo-300" dir="ltr">02 // SMART BRAIN</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-cryo-400"></span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-white">برد هوشمند PID + TRIAC</h3>
+                        <p class="text-xs text-slate-300 leading-6 mt-1.5">تنظیم لحظه‌ای توان متناسب با دبی و دمای ورودی؛ حذف کامل نوسان دما و تثبیت خروجی با دقت ±۰.۵ درجه سانتی‌گراد.</p>
+                    </button>
+
+                    <button type="button" onclick="selectXray(3)" id="xCard3" class="text-right glass-panel rounded-2xl p-5 border border-white/10 transition cursor-pointer hover:bg-white/[0.06]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-mono font-bold text-emerald-300" dir="ltr">03 // SENSING</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-white">سنسور جریان هال و NTC دوگانه</h3>
+                        <p class="text-xs text-slate-300 leading-6 mt-1.5">عملکرد پایدار حتی در فشار پایین (۱.۲ لیتر/دقیقه) و حفاظت هوشمند در برابر خشک‌کار کردن (Dry-Fire Protection).</p>
+                    </button>
+
+                    <button type="button" onclick="selectXray(4)" id="xCard4" class="text-right glass-panel rounded-2xl p-5 border border-white/10 transition cursor-pointer hover:bg-white/[0.06]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] font-mono font-bold text-rose-300" dir="ltr">04 // SAFETY</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-white">حفاظت چهارلایه ELCB + IPX4</h3>
+                        <p class="text-xs text-slate-300 leading-6 mt-1.5">قطع خودکار برق در ۰.۱ ثانیه (نشتی ۱۰mA)، ترموستات اضطراری ۸۵° و بدنه ضدحریق و مقاوم در برابر پاشش آب.</p>
+                    </button>
+
+                    <button type="button" onclick="selectXray(5)" id="xCard5" class="text-right glass-panel rounded-2xl p-5 border border-white/10 transition cursor-pointer hover:bg-white/[0.06] sm:col-span-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[11px] font-mono font-bold text-amber-300" dir="ltr">05 // MODULAR PLUG &amp; PLAY</span>
+                            <span class="text-[11px] font-bold text-emerald-400">نصب زیر ۲۰ دقیقه در نازک‌کاری</span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-white">ابعاد فوق‌فشرده (۱۹×۲۷×۸ cm) با اتصالات برنجی استاندارد G1/2</h3>
+                        <p class="text-xs text-slate-300 leading-6 mt-1">نصب کاملاً مخفی درون کابینت زیر سینک یا روشویی بدون برهم‌زدن طراحی داخلی ساختمان.</p>
+                    </button>
+                </div>
+
+                <!-- Interactive X-Ray SVG Canvas (5 Cols) -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel-bright rounded-[28px] p-6 flex flex-col items-center">
+                        <svg viewBox="0 0 260 326" class="w-64 sm:w-72 h-auto" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Outer Housing -->
+                            <rect x="26" y="10" width="208" height="266" rx="24" fill="#060D1A" stroke="#475569" stroke-width="2.5"/>
+                            <rect x="36" y="20" width="188" height="246" rx="16" fill="#0A1628" stroke="#1E293B" stroke-width="1.2"/>
+
+                            <!-- Zone 2: PID Controller -->
+                            <g id="xSvg2" class="transition-opacity duration-300">
+                                <rect x="48" y="32" width="164" height="50" rx="9" fill="#064E3B" stroke="#00D4FF" stroke-width="2"/>
+                                <rect x="60" y="42" width="34" height="20" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+                                <rect x="106" y="45" width="26" height="14" rx="2" fill="#F59E0B"/>
+                                <rect x="144" y="42" width="56" height="20" rx="3" fill="#0F172A"/>
+                                <text x="130" y="75" font-family="monospace" font-size="8" font-weight="bold" fill="#7CEEFF" text-anchor="middle">PID CONTROLLER + TRIAC</text>
+                            </g>
+
+                            <!-- Zone 1: 3D Die-Cast Core -->
+                            <g id="xSvg1" class="transition-opacity duration-300">
+                                <rect x="50" y="94" width="160" height="110" rx="12" fill="#1E293B" stroke="#FF5A1F" stroke-width="2.5"/>
+                                <path d="M 80 204 L 80 112 Q 80 104 88 104 L 118 104" fill="none" stroke="#00D4FF" stroke-width="9" stroke-linecap="round"/>
+                                <path d="M 118 104 Q 130 104 130 115 L 130 180 Q 130 188 142 188" fill="none" stroke="#F59E0B" stroke-width="9" stroke-linecap="round"/>
+                                <path d="M 142 188 L 172 188 Q 180 188 180 180 L 180 204" fill="none" stroke="#FF5A1F" stroke-width="9" stroke-linecap="round"/>
+                                <rect x="70" y="138" width="120" height="22" rx="6" fill="#020617" stroke="#FF5A1F" stroke-opacity="0.6" stroke-width="1"/>
+                                <text x="130" y="152" font-family="monospace" font-size="8.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3D DIE-CAST CORE</text>
+                            </g>
+
+                            <!-- Zone 4: ELCB -->
+                            <g id="xSvg4" class="transition-opacity duration-300">
+                                <rect x="48" y="216" width="76" height="36" rx="7" fill="#450A0A" stroke="#F43F5E" stroke-width="2"/>
+                                <text x="86" y="238" font-family="monospace" font-size="9" font-weight="bold" fill="#FDA4AF" text-anchor="middle">ELCB 10mA</text>
+                            </g>
+
+                            <!-- Zone 3: Flow Sensor -->
+                            <g id="xSvg3" class="transition-opacity duration-300">
+                                <rect x="136" y="216" width="76" height="36" rx="7" fill="#082F49" stroke="#34D399" stroke-width="2"/>
+                                <text x="174" y="238" font-family="monospace" font-size="9" font-weight="bold" fill="#6EE7B7" text-anchor="middle">FLOW+NTC</text>
+                            </g>
+
+                            <!-- Zone 5: Brass G1/2 Connectors -->
+                            <g id="xSvg5" class="transition-opacity duration-300">
+                                <rect x="71" y="276" width="18" height="20" rx="2" fill="#D4AF37" stroke="#78350F" stroke-width="1"/>
+                                <rect x="171" y="276" width="18" height="20" rx="2" fill="#D4AF37" stroke="#78350F" stroke-width="1"/>
+                                <text x="80" y="314" font-size="11" font-weight="bold" fill="#7CEEFF" text-anchor="middle">ورودی سرد</text>
+                                <text x="180" y="314" font-size="11" font-weight="bold" fill="#FFB088" text-anchor="middle">خروجی گرم</text>
+                            </g>
+                        </svg>
+
+                        <div id="xrayBanner" class="mt-4 w-full text-center text-xs font-bold text-amber-200 bg-thermal-500/15 border border-thermal-500/35 rounded-xl py-2.5 px-4">
+                            قطعه انتخاب‌شده: مبدل آلومینیوم دایکست ۳بعدی — جداسازی ۱۰۰٪ آب و برق
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flagship 3-Model Industrial Lineup Cards -->
+            <div class="reveal">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                    <h3 class="text-xl font-black text-white">سبد محصولات سری صنعتی POU NEXUS</h3>
+                    <span class="text-xs text-slate-400">پوشش کامل پروژه‌های تجاری، مسکونی و هتلی</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- POU-35 -->
+                    <div class="glass-panel rounded-3xl p-6 border-t-2 border-t-cryo-400 flex flex-col justify-between hover:border-cryo-400/70 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-mono font-bold text-cryo-300" dir="ltr">COMMERCIAL</span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-cryo-500/15 text-cryo-300">۳.۵ کیلووات</span>
+                            </div>
+                            <h4 class="text-xl font-black text-white mb-1" dir="ltr" style="text-align:right;">POU-35 Commercial</h4>
+                            <p class="text-xs text-slate-400 leading-6 mb-5">مناسب روشویی، آبدارخانه اداری، مغازه‌ها، کلینیک‌ها و سرویس‌های عمومی.</p>
+                            <div class="space-y-2.5 text-xs border-t border-white/10 pt-4">
+                                <div class="flex justify-between"><span class="text-slate-400">تغذیه برق:</span><span class="font-bold text-slate-200">تک‌فاز ۲۲۰V — ۱۶ آمپر</span></div>
+                                <div class="flex justify-between"><span class="text-slate-400">ابعاد بدنه:</span><span class="font-mono font-bold text-slate-200" dir="ltr">19 × 27 × 8 cm</span></div>
+                                <div class="flex justify-between"><span class="text-slate-400">زمان گرمایش:</span><span class="font-bold text-emerald-400">زیر ۲.۵ ثانیه</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- POU-55 (Featured) -->
+                    <div class="glass-panel-bright rounded-3xl p-6 border-2 border-thermal-500 flex flex-col justify-between relative">
+                        <span class="absolute -top-3 left-5 bg-gradient-to-l from-thermal-500 to-orange-600 text-white text-[10.5px] font-extrabold px-3 py-1 rounded-full shadow">پرکاربردترین مدل ساختمانی</span>
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-mono font-bold text-amber-300" dir="ltr">RESIDENTIAL</span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-thermal-500/20 text-amber-200">۵.۵ کیلووات</span>
+                            </div>
+                            <h4 class="text-xl font-black text-white mb-1" dir="ltr" style="text-align:right;">POU-55 Residential</h4>
+                            <p class="text-xs text-slate-300 leading-6 mb-5">طراحی‌شده برای سینک آشپزخانه، روشویی و حمام واحدهای مسکونی مدرن و سوئیت‌ها.</p>
+                            <div class="space-y-2.5 text-xs border-t border-white/10 pt-4">
+                                <div class="flex justify-between"><span class="text-slate-400">تغذیه برق:</span><span class="font-bold text-white">تک‌فاز ۲۲۰V — ۲۵ آمپر</span></div>
+                                <div class="flex justify-between"><span class="text-slate-400">ابعاد بدنه:</span><span class="font-mono font-bold text-white" dir="ltr">21 × 30 × 8.5 cm</span></div>
+                                <div class="flex justify-between"><span class="text-slate-400">زمان گرمایش:</span><span class="font-bold text-emerald-400">زیر ۲.۸ ثانیه</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- POU-75 -->
+                    <div class="glass-panel rounded-3xl p-6 border-t-2 border-t-emerald-400 flex flex-col justify-between hover:border-emerald-400/70 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-mono font-bold text-emerald-300" dir="ltr">HOSPITALITY PRO</span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">۷.۵ کیلووات</span>
+                            </div>
+                            <h4 class="text-xl font-black text-white mb-1" dir="ltr" style="text-align:right;">POU-75 Pro</h4>
+                            <p class="text-xs text-slate-400 leading-6 mb-5">ایده‌آل برای هتل‌ها، برج‌های لوکس، دوش‌های با دبی بالا و کاربری‌های پرتردد.</p>
+                            <div class="space-y-2.5 text-xs border-t border-white/10 pt-4">
+                                <div class="flex justify-between"><span class="text-slate-400">تغذیه برق:</span><span class="font-bold text-slate-200">۳۲ آمپر تک‌فاز / سه‌فاز</span></div>
+                                <div class="flex justify-between"><span class="text-slate-400">ابعاد بدنه:</span><span class="font-mono font-bold text-slate-200" dir="ltr">23 × 33 × 9 cm</span></div>
+                                <div class="flex justify-between"><span class="text-slate-400">زمان گرمایش:</span><span class="font-bold text-emerald-400">زیر ۲.۸ ثانیه (دبی بالا)</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 03: THE DEVELOPER HEATING CHALLENGE (TABS)     -->
+    <!-- ====================================================== -->
+    <section id="heating-solution" class="section-light-grid text-obsidian-900 py-20 sm:py-28 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10 reveal">
+                <div class="text-xs font-black tracking-widest uppercase text-thermal-600 mb-2">03 // SOLVING THE BIGGEST DEVELOPER QUESTION</div>
+                <h2 class="text-3xl sm:text-4xl font-black text-obsidian-900 leading-tight">
+                    «اگر برای گرمایش هر واحد پکیج و شوفاژ نصب کنیم، چرا POU بگذاریم؟»
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-8 mt-4">
+                    <strong class="text-obsidian-900">فکت اقتصادی ساخت‌وساز:</strong> هر سازنده برای <strong>سرمایش تابستان</strong> در هر صورت هزینه سیستم تهویه (اسپلیت، داکت‌اسپلیت یا VRF) را می‌پردازد. بنابراین اجرای مجزای پکیج + رادیاتور + کلکتور + لوله‌کشی کف + دودکش یک <strong>هزینه مضاعف و تکراری</strong> است. راهکارهای جایگزین زیر را مقایسه کنید:
+                </p>
+            </div>
+
+            <!-- Interactive Scenario Tabs -->
+            <div class="bg-white rounded-[30px] border border-slate-200 shadow-xl overflow-hidden reveal">
+                <div class="bg-obsidian-900 p-3 flex flex-wrap gap-2">
+                    <button onclick="selectHeatingTab('dual')" id="hTab-dual" class="flex-1 min-w-[200px] py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-l from-thermal-500 to-orange-600 text-white shadow-lg transition cursor-pointer">
+                        ۱. تهویه دوکاره + POU (پیشنهادی)
+                    </button>
+                    <button onclick="selectHeatingTab('electric')" id="hTab-electric" class="flex-1 min-w-[200px] py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 transition cursor-pointer">
+                        ۲. گرمایش برقی هوشمند + POU
+                    </button>
+                    <button onclick="selectHeatingTab('hybrid')" id="hTab-hybrid" class="flex-1 min-w-[200px] py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 transition cursor-pointer">
+                        ۳. مدل هیبریدی (پروژه‌های شوفاژدار)
+                    </button>
+                </div>
+
+                <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Dynamic Explanation (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold" id="hBadge">
+                            کاهش ۱۸ تا ۲۵ درصدی کل هزینه تأسیسات هر واحد
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-black text-obsidian-900" id="hTitle">
+                            یکپارچه‌سازی سرمایش و گرمایش با تهویه دوکاره + آب گرم مستقل با POU
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-8" id="hDesc">
+                            به‌جای پرداخت دو هزینه جداگانه برای «سیستم سرمایش تابستان» و «پکیج و رادیاتور زمستان»، همان سیستم سرمایش (اسپلیت اینورتر، داکت‌اسپلیت یا مینی‌VRF) با قابلیت دوکاره (سرمایش/گرمایش) نصب می‌شود و تأمین آب گرم بهداشتی به POU سپرده می‌گردد.
+                        </p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm font-bold text-obsidian-900 pt-1" id="hBullets">
+                            <li class="flex items-center gap-2"><span class="text-emerald-600 text-base">✓</span> حذف کامل خرید پکیج، رادیاتورها، شیرآلات رادیاتور، کلکتور و لوله‌کشی کف</li>
+                            <li class="flex items-center gap-2"><span class="text-emerald-600 text-base">✓</span> حذف دودکش‌کشی، دریچه تأمین هوا و آزادسازی دیوارهای اتاق‌ها و بالکن</li>
+                            <li class="flex items-center gap-2"><span class="text-emerald-600 text-base">✓</span> جمع کل هزینه (تهویه دوکاره + POU) ۱۸ تا ۲۵٪ کمتر از (کولر + پکیج و شوفاژ)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Dynamic Cost Comparison Gauge Box (5 Cols) -->
+                    <div class="lg:col-span-5 bg-obsidian-900 text-white rounded-3xl p-6 space-y-5 border border-slate-800">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <span class="text-xs font-bold text-slate-300">مقایسه هزینه کل تأسیسات واحد</span>
+                            <span id="hSavingTag" class="text-xs font-black text-emerald-400">۲۲٪ ارزان‌تر</span>
+                        </div>
+
+                        <div class="space-y-4 text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="text-slate-300">روش دوگانه (کولر + پکیج + شوفاژ + دودکش)</span>
+                                    <span class="font-mono font-bold text-slate-300" dir="ltr">100%</span>
+                                </div>
+                                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-slate-400 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span id="hBarLabel" class="text-amber-300 font-extrabold">روش یکپارچه (تهویه دوکاره + POU)</span>
+                                    <span id="hBarPct" class="font-mono font-black text-emerald-400" dir="ltr">78%</span>
+                                </div>
+                                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="hBarFill" class="h-full bg-gradient-to-l from-emerald-400 to-cryo-400 rounded-full transition-all duration-500" style="width: 78%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="hFootNote" class="text-[11.5px] text-slate-300 bg-white/5 border border-white/10 rounded-xl p-3.5 leading-6">
+                            علاوه بر کاهش مستقیم هزینه ساخت، حذف رادیاتورها دست معمار داخلی را برای چیدمان و فروش لوکس‌تر واحدها باز می‌گذارد.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 04: INTERACTIVE DEVELOPER ROI ENGINE           -->
+    <!-- ====================================================== -->
+    <section id="roi-calculator" class="section-dark-grid text-white py-20 sm:py-28 scroll-mt-16 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+                <div>
+                    <div class="text-xs font-black tracking-widest uppercase text-thermal-400 mb-2">04 // INTERACTIVE ROI ENGINE</div>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white">محاسبه‌گر زنده سود و صرفه‌جویی پروژه شما</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2">کاربری و تعداد واحدهای پروژه خود را مشخص کنید تا صرفه‌جویی مهندسی به‌صورت آنی محاسبه شود.</p>
+                </div>
+
+                <!-- Project Type Switcher -->
+                <div class="inline-flex items-center gap-1.5 bg-white/5 border border-white/15 p-1.5 rounded-2xl text-xs font-bold self-start lg:self-auto">
+                    <button onclick="setProjectType('office')" id="pType-office" class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-thermal-500 to-orange-600 text-white shadow transition cursor-pointer">اداری / تجاری</button>
+                    <button onclick="setProjectType('residential')" id="pType-residential" class="px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/10 transition cursor-pointer">مسکونی</button>
+                    <button onclick="setProjectType('hotel')" id="pType-hotel" class="px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/10 transition cursor-pointer">هتل / اقامتگاه</button>
+                </div>
+            </div>
+
+            <!-- Main Interactive Calculator Card -->
+            <div class="glass-panel-bright rounded-[32px] p-6 sm:p-9 space-y-8 reveal">
+                <!-- Controls Row -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border-b border-white/10 pb-7">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label for="unitsRange" class="text-sm sm:text-base font-extrabold text-white">تعداد واحدهای پروژه:</label>
+                            <div class="px-4 py-1.5 rounded-2xl bg-thermal-500/20 border border-thermal-400/50 text-2xl font-black text-amber-300">
+                                <span id="roiUnitsVal">۳۰</span> <span class="text-sm font-bold text-white">واحد</span>
+                            </div>
+                        </div>
+                        <input type="range" id="unitsRange" min="5" max="200" step="5" value="30" oninput="recalcROI()" class="nexus-slider w-full cursor-pointer">
+                        <div class="flex justify-between text-[11px] text-slate-400 font-semibold">
+                            <span>۵ واحد</span>
+                            <span>۵۰ واحد</span>
+                            <span>۱۰۰ واحد</span>
+                            <span>۱۵۰ واحد</span>
+                            <span>۲۰۰ واحد</span>
+                        </div>
+                    </div>
+
+                    <!-- Optional Toggle: Full HVAC Integration -->
+                    <div class="lg:col-span-4 bg-white/[0.04] border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-extrabold text-white">حذف پکیج و شوفاژ با تهویه دوکاره</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">افزایش صرفه‌جویی متراژ و هزینه کل</div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="hvacToggle" checked onchange="recalcROI()" class="sr-only peer">
+                            <div class="w-12 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:-translate-x-6"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 5 Real-Time Telemetry Outputs -->
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="glass-panel rounded-2xl p-4 border-b-2 border-b-white/30">
+                        <div class="text-[11px] text-slate-400 font-semibold">تعداد دستگاه POU</div>
+                        <div class="text-2xl font-black text-white mt-1.5" id="roiDevices">۴۵ دستگاه</div>
+                        <div class="text-[11px] text-cryo-300 mt-1" id="roiTypeLabel">پروژه اداری-تجاری</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 border-b-2 border-b-cryo-400">
+                        <div class="text-[11px] text-slate-400 font-semibold">لوله‌کشی حذف‌شده</div>
+                        <div class="text-2xl font-black text-cryo-400 mt-1.5" id="roiPipes">۸۲۵ متر</div>
+                        <div class="text-[11px] text-slate-300 mt-1">رفت، برگشت و عایق</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 border-b-2 border-b-amber-400">
+                        <div class="text-[11px] text-slate-400 font-semibold">صرفه‌جویی زمان اجرا</div>
+                        <div class="text-2xl font-black text-amber-300 mt-1.5" id="roiHours">۲۰۳ نفر-ساعت</div>
+                        <div class="text-[11px] text-slate-300 mt-1">تحویل سریع‌تر مکانیک</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 border-b-2 border-b-purple-400">
+                        <div class="text-[11px] text-slate-400 font-semibold">فضای مفید آزادشده</div>
+                        <div class="text-2xl font-black text-purple-300 mt-1.5" id="roiSpace">۲۲ مترمربع</div>
+                        <div class="text-[11px] text-slate-300 mt-1">موتورخانه / بالکن / دیوار</div>
+                    </div>
+                    <div class="col-span-2 lg:col-span-1 bg-gradient-to-br from-emerald-600/35 to-teal-900/50 border border-emerald-400/50 rounded-2xl p-4">
+                        <div class="text-[11px] text-emerald-200 font-bold">کاهش مستقیم CapEx</div>
+                        <div class="text-2xl font-black text-emerald-300 mt-1.5" id="roiCapex">~۳۲٪</div>
+                        <div class="text-[11px] text-emerald-200 mt-1" id="roiWater">۲۷۰ هزار لیتر آب/سال</div>
+                    </div>
+                </div>
+
+                <!-- Visual Cost Bar + Contextual CTA -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-2">
+                    <div class="lg:col-span-8 space-y-3.5 text-xs">
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-slate-300">هزینه کل سیستم سنتی (موتورخانه یا پکیج + لوله‌کشی گرم و برگشت + دودکش)</span>
+                                <span class="font-mono font-bold text-slate-300" dir="ltr">100%</span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-400 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-amber-300 font-extrabold">هزینه کل سیستم پیشنهادی POU NEXUS</span>
+                                <span id="roiBarText" class="font-extrabold text-emerald-400">۶۸٪ (۳۲٪ سود و صرفه‌جویی مستقیم)</span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="roiBarFill" class="h-full bg-gradient-to-l from-emerald-400 via-cryo-400 to-thermal-500 rounded-full transition-all duration-500" style="width: 68%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 flex justify-end">
+                        <button onclick="openConsultModalWithROI()" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-l from-thermal-500 to-orange-600 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-thermal-500/30 hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2">
+                            <span>دریافت برآورد مهندسی (BOQ) این پروژه</span>
+                            <span>←</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 05: 90-DAY PRODUCTION READINESS & CAPACITY     -->
+    <!-- ====================================================== -->
+    <section id="capacity" class="bg-white text-obsidian-900 py-20 sm:py-28 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12 reveal">
+                <div class="text-xs font-black tracking-widest uppercase text-thermal-600 mb-2">05 // INDUSTRIAL EXECUTION &amp; SCALE</div>
+                <h2 class="text-3xl sm:text-4xl font-black text-obsidian-900 leading-tight">آمادگی ساخت در ۹۰ روز و ظرفیت تولید در مقیاس ملی</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-3 leading-8">
+                    بدون درگیر کردن پروژه‌های شما در چرخه‌های طولانی تحقیقاتی؛ زیرساخت مهندسی و زنجیره تأمین ما برای تولید سریع و تحویل پیوسته آماده است.
+                </p>
+            </div>
+
+            <!-- 90-Day Industrial Readiness Hero Card -->
+            <div class="bg-obsidian-900 text-white rounded-[32px] p-7 sm:p-10 mb-10 border border-slate-800 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+                <!-- Precision SVG Gauge -->
+                <div class="lg:col-span-4 flex flex-col items-center justify-center lg:border-l lg:border-white/10 lg:pl-8">
+                    <div class="relative w-44 h-44 flex items-center justify-center">
+                        <svg viewBox="0 0 140 140" class="w-full h-full -rotate-90">
+                            <defs>
+                                <linearGradient id="capGauge" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#00D4FF"/>
+                                    <stop offset="50%" stop-color="#F59E0B"/>
+                                    <stop offset="100%" stop-color="#FF5A1F"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="10"/>
+                            <circle cx="70" cy="70" r="58" fill="none" stroke="url(#capGauge)" stroke-width="10" stroke-dasharray="315 365" stroke-linecap="round"/>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="text-3xl font-black text-white">۳ ماه</span>
+                            <span class="text-xs font-bold text-amber-300 mt-1">۹۰ روز تقویمی</span>
+                        </div>
+                    </div>
+                    <div class="text-sm font-extrabold text-white mt-3">آمادگی کامل ساخت و تحویل</div>
+                </div>
+
+                <!-- Commitment Copy -->
+                <div class="lg:col-span-8 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        خط تولید ماژولار با تست ۱۰۰٪ ایمنی و فشار
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-200 leading-8">
+                        تیم مهندسی ما با اتکا به طراحی تکمیل‌شده و دسترسی مستقیم به قطعات کلیدی، <strong class="text-white">امکان ساخت کامل و تحویل محصول نهایی ظرف تنها ۳ ماه</strong> را دارا می‌باشد. خط تولید به‌صورت ماژولار طراحی شده تا بلافاصله پس از ماه سوم پاسخگوی قراردادهای انبوه‌سازی باشد.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-bold">
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 text-cryo-300">✓ کنترل کیفیت ۱۰۰٪ (فشار + نشتی برق)</div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 text-amber-300">✓ تولید هم‌زمان ۳.۵، ۵.۵ و ۷.۵ kW</div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 text-emerald-300">✓ تحویل مرحله‌ای همگام با نازک‌کاری</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Scalable Capacity Tiers -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                <!-- Level 1 -->
+                <div class="bento-card bg-slate-50 border border-slate-200 rounded-3xl p-7 relative overflow-hidden">
+                    <div class="h-1.5 w-full bg-cryo-500 absolute top-0 right-0"></div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-cryo-600">سطح ۱ — پس از ماه سوم</span>
+                        <span class="text-[10.5px] font-mono font-bold px-2.5 py-0.5 rounded bg-white border border-slate-200 text-slate-500" dir="ltr">LAUNCH</span>
+                    </div>
+                    <div class="text-3xl font-black text-obsidian-900">۳۰۰ تا ۵۰۰ <span class="text-xs font-bold text-slate-500">دستگاه / ماه</span></div>
+                    <div class="text-xs font-bold text-slate-500 mt-1">۳,۶۰۰ تا ۶,۰۰۰ دستگاه در سال</div>
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full my-5 overflow-hidden">
+                        <div class="h-full bg-cryo-500 rounded-full" style="width: 24%"></div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-7">
+                        پوشش کامل <strong>۱۲۰ تا ۲۰۰ پروژه ۲۰ واحدی در سال</strong>؛ آماده تجهیز فوری قراردادهای پیمانکاری و پایلوت.
+                    </p>
+                </div>
+
+                <!-- Level 2 -->
+                <div class="bento-card bg-white border-2 border-thermal-500 rounded-3xl p-7 shadow-lg relative overflow-hidden">
+                    <div class="h-1.5 w-full bg-thermal-500 absolute top-0 right-0"></div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-thermal-600">سطح ۲ — ۱ شیفت کامل</span>
+                        <span class="text-[10.5px] font-mono font-bold px-2.5 py-0.5 rounded bg-thermal-500/10 text-thermal-600" dir="ltr">STANDARD</span>
+                    </div>
+                    <div class="text-3xl font-black text-obsidian-900">۱,۰۰۰ تا ۱,۵۰۰ <span class="text-xs font-bold text-slate-500">دستگاه / ماه</span></div>
+                    <div class="text-xs font-bold text-slate-500 mt-1">۱۲,۰۰۰ تا ۱۸,۰۰۰ دستگاه در سال</div>
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full my-5 overflow-hidden">
+                        <div class="h-full bg-thermal-500 rounded-full" style="width: 56%"></div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-7">
+                        پوشش کامل <strong>۴۰۰ تا ۶۰۰ پروژه ۲۰ واحدی در سال</strong>؛ تأمین مطمئن شبکه سازندگان و برج‌سازان کلان‌شهرها.
+                    </p>
+                </div>
+
+                <!-- Level 3 -->
+                <div class="bento-card bg-obsidian-900 text-white border border-slate-800 rounded-3xl p-7 shadow-xl relative overflow-hidden">
+                    <div class="h-1.5 w-full bg-emerald-400 absolute top-0 right-0"></div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-emerald-400">سطح ۳ — ۲ شیفت صنعتی</span>
+                        <span class="text-[10.5px] font-mono font-bold px-2.5 py-0.5 rounded bg-emerald-400/15 text-emerald-300" dir="ltr">ENTERPRISE</span>
+                    </div>
+                    <div class="text-3xl font-black text-white">۲,۵۰۰ تا ۳,۰۰۰ <span class="text-xs font-bold text-slate-400">دستگاه / ماه</span></div>
+                    <div class="text-xs font-bold text-slate-400 mt-1">۳۰,۰۰۰ تا ۳۶,۰۰۰ دستگاه در سال</div>
+                    <div class="w-full h-2.5 bg-white/10 rounded-full my-5 overflow-hidden">
+                        <div class="h-full bg-gradient-to-l from-emerald-400 to-cryo-400 rounded-full" style="width: 100%"></div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-7">
+                        تجهیز <strong>بیش از ۱,۰۰۰ پروژه ساختمانی در سال</strong>؛ ویژه هلدینگ‌های انبوه‌ساز، پروژه‌های ملی و صادرات منطقه‌ای.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 06: B2B PARTNERSHIP TIERS & RISK-FREE PILOT    -->
+    <!-- ====================================================== -->
+    <section id="partnership" class="section-light-grid text-obsidian-900 py-20 sm:py-24 border-t border-slate-200 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <div class="text-xs font-black tracking-widest uppercase text-thermal-600 mb-2">06 // B2B COMMERCIAL MODELS</div>
+                <h2 class="text-3xl sm:text-4xl font-black text-obsidian-900">بسته‌های همکاری ویژه سازندگان و پیمانکاران</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 reveal">
+                <!-- Contractors -->
+                <div class="bento-card bg-white border border-slate-200 rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-mono font-bold text-slate-400" dir="ltr">CONTRACTOR TIER</div>
+                        <h3 class="text-xl font-black text-obsidian-900 mt-1 mb-5">پیمانکاران تأسیسات و بازسازی</h3>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start gap-2"><span class="text-cryo-600 font-black">✓</span> سفارش پروژه‌ای ۲۰ تا ۱۰۰ دستگاه</li>
+                            <li class="flex items-start gap-2"><span class="text-cryo-600 font-black">✓</span> نرخ مستقیم کارخانه بدون واسطه</li>
+                            <li class="flex items-start gap-2"><span class="text-cryo-600 font-black">✓</span> آموزش نصب سریع و پشتیبانی فنی آنلاین</li>
+                            <li class="flex items-start gap-2"><span class="text-cryo-600 font-black">✓</span> تأمین آنی ماژول‌ها و قطعات یدکی</li>
+                        </ul>
+                    </div>
+                    <button onclick="openConsultModal('پیمانکار تأسیسات')" class="mt-8 w-full py-3.5 rounded-2xl border border-slate-300 text-obsidian-900 font-extrabold text-xs hover:bg-obsidian-900 hover:text-white transition cursor-pointer">
+                        درخواست لیست همکاری پیمانکاری
+                    </button>
+                </div>
+
+                <!-- Developers (Featured) -->
+                <div class="bento-card bg-obsidian-900 text-white border-2 border-thermal-500 rounded-3xl p-7 shadow-2xl flex flex-col justify-between relative">
+                    <span class="absolute -top-3.5 left-6 bg-gradient-to-l from-thermal-500 to-orange-600 text-white text-xs font-extrabold px-4 py-1 rounded-full shadow">پرطرفدارترین بسته پروژه‌ای</span>
+                    <div>
+                        <div class="text-xs font-mono font-bold text-thermal-400" dir="ltr">DEVELOPER PRO</div>
+                        <h3 class="text-xl font-black text-white mt-1 mb-5">سازندگان ساختمان و برج‌سازان</h3>
+                        <ul class="space-y-3 text-sm text-slate-200">
+                            <li class="flex items-start gap-2"><span class="text-thermal-400 font-black">✓</span> سفارش ۱۰۰ تا ۵۰۰ دستگاه با تخفیف پلکانی</li>
+                            <li class="flex items-start gap-2"><span class="text-thermal-400 font-black">✓</span> تحویل مرحله‌ای همگام با نازک‌کاری</li>
+                            <li class="flex items-start gap-2"><span class="text-thermal-400 font-black">✓</span> بازبینی و بهینه‌سازی رایگان نقشه لوله‌کشی</li>
+                            <li class="flex items-start gap-2"><span class="text-thermal-400 font-black">✓</span> ۲۴ ماه گارانتی از زمان تحویل به مالکین</li>
+                        </ul>
+                    </div>
+                    <button onclick="openConsultModal('سازنده ساختمان')" class="mt-8 w-full py-3.5 rounded-2xl bg-gradient-to-l from-thermal-500 to-orange-600 text-white font-extrabold text-xs shadow-lg shadow-thermal-500/30 hover:brightness-110 transition cursor-pointer">
+                        رزرو ارزیابی رایگان و نصب پایلوت
+                    </button>
+                </div>
+
+                <!-- Enterprise OEM -->
+                <div class="bento-card bg-white border border-slate-200 rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-mono font-bold text-slate-400" dir="ltr">ENTERPRISE OEM</div>
+                        <h3 class="text-xl font-black text-obsidian-900 mt-1 mb-5">انبوه‌سازان و هلدینگ‌ها</h3>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start gap-2"><span class="text-emerald-600 font-black">✓</span> قرارداد تأمین سالانه بالای ۵۰۰ دستگاه</li>
+                            <li class="flex items-start gap-2"><span class="text-emerald-600 font-black">✓</span> تخصیص ظرفیت تولید اختصاصی</li>
+                            <li class="flex items-start gap-2"><span class="text-emerald-600 font-black">✓</span> امکان درج برند اختصاصی پروژه (OEM)</li>
+                            <li class="flex items-start gap-2"><span class="text-emerald-600 font-black">✓</span> شرایط پرداخت منعطف همگام با پروژه</li>
+                        </ul>
+                    </div>
+                    <button onclick="openConsultModal('هلدینگ / انبوه‌ساز')" class="mt-8 w-full py-3.5 rounded-2xl border border-slate-300 text-obsidian-900 font-extrabold text-xs hover:bg-obsidian-900 hover:text-white transition cursor-pointer">
+                        هماهنگی جلسه مدیریت ارشد
+                    </button>
+                </div>
+            </div>
+
+            <!-- Risk-Free Pilot Guarantee Strip -->
+            <div class="bg-gradient-to-l from-emerald-50 to-sky-50 border border-emerald-200 rounded-3xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 reveal">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center shrink-0 shadow-lg shadow-emerald-600/20">✓</div>
+                    <div>
+                        <div class="text-base font-black text-obsidian-900">تضمین تصمیم‌گیری بدون ریسک: نصب پایلوت در واحد نمونه شما</div>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-6">
+                            برای پروژه‌های بالای ۲۰ واحد، امکان ارزیابی مهندسی رایگان (BOQ مقایسه هزینه واقعی) و تست میدانی دستگاه در یک واحد نمونه پیش از عقد قرارداد کلان فراهم است.
+                        </p>
+                    </div>
+                </div>
+                <button onclick="openConsultModal('درخواست پایلوت واحد نمونه')" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition cursor-pointer">
+                    درخواست تست واحد نمونه
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 07: TECHNICAL & COMMERCIAL FAQ ACCORDION       -->
+    <!-- ====================================================== -->
+    <section id="faq" class="bg-white text-obsidian-900 py-20 border-t border-slate-200 scroll-mt-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <div class="text-xs font-black tracking-widest uppercase text-thermal-600 mb-2">07 // ENGINEERING FAQ</div>
+                <h2 class="text-3xl font-black text-obsidian-900">پاسخ به پرسش‌های فنی مهندسان و سازندگان</h2>
+            </div>
+
+            <div class="space-y-3.5 reveal" id="faqContainer">
+                <!-- FAQ 1 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-obsidian-900 hover:bg-slate-100/70 transition cursor-pointer">
+                        <span>آیا برق تک‌فاز ساختمان برای نصب آبگرمکن‌های POU پاسخگو است؟</span>
+                        <span class="faq-icon text-thermal-600 text-xl font-black transition-transform duration-200">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-8 border-t border-slate-200/70 pt-4">
+                        بله. مدل‌های <strong>POU-35 (۱۶ آمپر)</strong> و <strong>POU-55 (۲۵ آمپر)</strong> کاملاً روی برق تک‌فاز استاندارد کار می‌کنند. به دلیل ضریب هم‌زمانی پایین مصرف آب گرم (باز بودن شیر تنها چند دقیقه در روز) و مدولاسیون هوشمند TRIAC که فقط متناسب با دبی واقعی توان می‌کشد، فشار مداومی به کنتور یا ترانس ساختمان وارد نمی‌شود.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-obsidian-900 hover:bg-slate-100/70 transition cursor-pointer">
+                        <span>در مناطق با آب دارای سختی و آهک بالا، مبدل دستگاه دچار رسوب نمی‌شود؟</span>
+                        <span class="faq-icon text-thermal-600 text-xl font-black transition-transform duration-200">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-8 border-t border-slate-200/70 pt-4">
+                        رسوب‌گذاری کربنات کلسیم عمدتاً در دماهای بالای ۶۰ درجه و روی المنت‌های غوطه‌ور رخ می‌دهد. در POU NEXUS دو عامل مانع رسوب می‌شوند: ۱) آب از داخل لوله صیقلی <strong>استیل ۳۱۶</strong> (جدا از المنت) عبور می‌کند، و ۲) آب فقط تا دمای مصرفی (۳۸ تا ۴۸ درجه) گرم می‌شود و هرگز به آستانه جوش و رسوب‌گذاری شدید نمی‌رسد.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-obsidian-900 hover:bg-slate-100/70 transition cursor-pointer">
+                        <span>ایمنی برق در محیط مرطوب حمام و زیر سینک چگونه تضمین می‌شود؟</span>
+                        <span class="faq-icon text-thermal-600 text-xl font-black transition-transform duration-200">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-8 border-t border-slate-200/70 pt-4">
+                        ایمنی در ۴ لایه مستقل طراحی شده است: جداسازی فیزیکی ۱۰۰٪ آب و برق درون مبدل دایکست، محافظ جان الکترونیکی داخلی (ELCB با حساسیت ۱۰ میلی‌آمپر و قطع زیر ۰.۱ ثانیه)، بدنه ضدپاشش آب با استاندارد <strong>IPX4</strong> و ترموستات اضطراری مکانیکی.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-obsidian-900 hover:bg-slate-100/70 transition cursor-pointer">
+                        <span>تحویل سفارش‌های انبوه چگونه زمان‌بندی می‌شود؟</span>
+                        <span class="faq-icon text-thermal-600 text-xl font-black transition-transform duration-200">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-8 border-t border-slate-200/70 pt-4">
+                        ساختار تولید ما ظرف ۹۰ روز آماده تحویل سری اول است و پس از آن با ظرفیت ۳۰۰ تا ۳,۰۰۰ دستگاه در ماه، تحویل دقیقاً همگام با برنامه نازک‌کاری طبقات پروژه انجام می‌شود تا هیچ نیازی به انبارداری طولانی در کارگاه ساختمانی نباشد.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 08: FINAL B2B CTA & CORPORATE FOOTER           -->
+    <!-- ====================================================== -->
+    <section class="section-dark-grid text-white py-20 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel-bright rounded-[34px] p-8 sm:p-12 border border-thermal-500/40 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="text-xs font-mono font-bold text-cryo-400" dir="ltr">START YOUR PROJECT TRANSFORMATION</div>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+                        آماده‌اید هزینه تأسیسات پروژه بعدی خود را تا ۲۹٪ کاهش دهید؟
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-8">
+                        تیم مهندسی فروش B2B ما آماده برگزاری جلسه فنی، بررسی نقشه‌های تأسیسات پروژه و ارائه برآورد دقیق (BOQ) و هماهنگی نصب پایلوت در واحد نمونه شماست.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col gap-3.5">
+                    <button onclick="openConsultModal()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-thermal-500 to-orange-600 text-white font-black text-sm shadow-2xl shadow-thermal-500/35 hover:brightness-110 transition cursor-pointer">
+                        ثبت درخواست جلسه فنی و برآورد رایگان
+                    </button>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="copyContact('+989120000000', 'شماره تماس مستقیم')" class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 flex items-center justify-center gap-2 transition cursor-pointer">
+                            <span dir="ltr">0912-000-0000</span>
+                            <span class="text-cryo-400">کپی</span>
+                        </button>
+                        <button onclick="copyContact('sales@pounexus.ir', 'ایمیل رسمی B2B')" class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 flex items-center justify-center gap-2 transition cursor-pointer">
+                            <span dir="ltr">sales@pounexus.ir</span>
+                            <span class="text-cryo-400">کپی</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Minimal High-Tech Footer -->
+            <footer class="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-lg bg-thermal-500 text-white font-black flex items-center justify-center text-[11px]">⚡</span>
+                    <span class="font-bold text-slate-200">POU NEXUS</span>
+                    <span>— گروه فناوری و تولید سیستم‌های حرارتی نوین</span>
+                </div>
+                <div class="flex items-center gap-5">
+                    <a href="#breakthrough" class="hover:text-white transition">مزایا</a>
+                    <a href="#xray-lab" class="hover:text-white transition">محصولات</a>
+                    <a href="#roi-calculator" class="hover:text-white transition">محاسبه‌گر</a>
+                    <a href="#capacity" class="hover:text-white transition">ظرفیت تولید</a>
+                </div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- B2B CONSULTATION & PILOT REQUEST MODAL                 -->
+    <!-- ====================================================== -->
+    <div id="consultModal" class="hidden fixed inset-0 z-50 bg-obsidian-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-obsidian-900 text-white border border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeConsultModal()" aria-label="بستن" class="absolute top-5 left-5 text-slate-400 hover:text-white text-lg font-bold px-2 cursor-pointer">✕</button>
+
+            <div id="consultFormWrap">
+                <div class="text-xs font-mono font-bold text-thermal-400 mb-1" dir="ltr">DIRECT B2B ENGINEERING DESK</div>
+                <h3 class="text-xl font-black text-white mb-2">درخواست جلسه فنی، BOQ یا نصب پایلوت</h3>
+                <p class="text-xs text-slate-400 mb-5 leading-6">مشخصات پروژه خود را وارد کنید؛ کارشناس ارشد تأسیسات ما ظرف کمتر از ۲۴ ساعت کاری با شما تماس می‌گیرد.</p>
+
+                <form id="consultForm" onsubmit="submitConsultForm(event)" class="space-y-4 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-slate-300 font-bold mb-1.5">نام و نام خانوادگی *</label>
+                            <input id="fName" type="text" required placeholder="مهندس ..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-thermal-500">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-bold mb-1.5">شماره تماس مستقیم *</label>
+                            <input id="fPhone" type="tel" dir="ltr" required placeholder="0912..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-left focus:outline-none focus:border-thermal-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-slate-300 font-bold mb-1.5">سمت / نوع همکاری</label>
+                            <select id="fRole" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-850 border border-white/15 text-white focus:outline-none focus:border-thermal-500">
+                                <option value="سازنده ساختمان">سازنده ساختمان / برج‌ساز</option>
+                                <option value="پیمانکار تأسیسات">پیمانکار تأسیسات مکانیکی</option>
+                                <option value="هلدینگ / انبوه‌ساز">هلدینگ ساختمانی / انبوه‌ساز</option>
+                                <option value="مهندس مشاور">مهندس مشاور / طراح تأسیسات</option>
+                                <option value="درخواست پایلوت واحد نمونه">درخواست تست پایلوت واحد نمونه</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-bold mb-1.5">ابعاد پروژه (تعداد واحد)</label>
+                            <input id="fUnits" type="text" placeholder="مثلاً ۳۰ واحد مسکونی" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-thermal-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-300 font-bold mb-1.5">توضیحات کوتاه یا زمان مناسب تماس</label>
+                        <textarea id="fNote" rows="2" placeholder="نیاز به برآورد هزینه مقایسه با پکیج / درخواست جلسه حضوری..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-thermal-500"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-thermal-500 to-orange-600 text-white font-extrabold text-sm shadow-xl shadow-thermal-500/30 hover:brightness-110 transition cursor-pointer">
+                        ارسال درخواست به واحد مهندسی B2B
+                    </button>
+                </form>
+            </div>
+
+            <!-- Instant Confirmation State -->
+            <div id="consultSuccessWrap" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 text-3xl font-black flex items-center justify-center mx-auto">✓</div>
+                <h4 class="text-xl font-black text-white">درخواست شما با موفقیت ثبت شد</h4>
+                <p id="consultSuccessMsg" class="text-xs sm:text-sm text-slate-300 leading-7"></p>
+                <button onclick="closeConsultModal()" class="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition cursor-pointer">
+                    بازگشت به وب‌سایت
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clean Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-obsidian-900 text-white border border-cryo-400/40 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs font-bold">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span id="toastText">انجام شد.</span>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- INTERACTIVE ENGINE SCRIPT                              -->
+    <!-- ====================================================== -->
+    <script>
+        // ------------------------------------------
+        // 1. TOAST & CLIPBOARD UTILITY (IFRAME SAFE)
+        // ------------------------------------------
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            t.classList.remove('translate-y-24', 'opacity-0');
+            t.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                t.classList.remove('translate-y-0', 'opacity-100');
+                t.classList.add('translate-y-24', 'opacity-0');
+            }, 3400);
+        }
+
+        function copyContact(text, label) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(label + ' کپی شد: ' + text);
+            } catch (e) {
+                showToast('اطلاعات تماس: ' + text);
+            }
+        }
+
+        // ------------------------------------------
+        // 2. NAVBAR SCROLL & MOBILE DRAWER
+        // ------------------------------------------
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNavbar');
+            if (window.scrollY > 30) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileDrawer').classList.toggle('hidden');
+        }
+
+        // ------------------------------------------
+        // 3. LIVE HERO PID TEMPERATURE SIMULATOR
+        // ------------------------------------------
+        function toFa(n) {
+            return n.toLocaleString('fa-IR');
+        }
+
+        function updateHeroSim(val) {
+            const temp = parseFloat(val);
+            const formatted = temp.toFixed(1) + '°C';
+            document.getElementById('oledTemp').textContent = formatted;
+            document.getElementById('heroOutLabel').textContent = 'خروجی دقیق (' + formatted + ')';
+
+            // Normalized ratio 0..1 across 35..55°C
+            const ratio = Math.max(0, Math.min(1, (temp - 35) / 20));
+            const powerKw = (2.6 + ratio * 2.9).toFixed(1);
+            const barWidth = Math.round(42 + ratio * 86);
+            const arcDash = Math.round(95 + ratio * 105);
+
+            document.getElementById('oledPowerBar').setAttribute('width', barWidth);
+            document.getElementById('heroDialArc').setAttribute('stroke-dasharray', `${arcDash} ${220 - arcDash}`);
+
+            const badge = document.getElementById('simStatusBadge');
+            const glow = document.getElementById('heroAmbientGlow');
+            const stream = document.getElementById('heroHotStream');
+
+            if (temp <= 43) {
+                badge.textContent = `مصرف بهینه: ${powerKw} kW | ایمنی ضدسوختگی`;
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+                glow.style.background = 'radial-gradient(circle, rgba(0,212,255,0.28) 0%, rgba(255,126,71,0.22) 55%, transparent 75%)';
+                stream.setAttribute('stroke', '#FB923C');
+            } else if (temp <= 49) {
+                badge.textContent = `توان هوشمند: ${powerKw} kW | دقت ±۰.۵°C`;
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/35';
+                glow.style.background = 'radial-gradient(circle, rgba(255,90,31,0.34) 0%, rgba(0,212,255,0.16) 55%, transparent 75%)';
+                stream.setAttribute('stroke', '#FF5A1F');
+            } else {
+                badge.textContent = `حداکثر توان: ${powerKw} kW | قفل ایمنی فعال`;
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40';
+                glow.style.background = 'radial-gradient(circle, rgba(244,63,94,0.36) 0%, rgba(255,90,31,0.22) 55%, transparent 75%)';
+                stream.setAttribute('stroke', '#F43F5E');
+            }
+        }
+
+        function setHeroPreset(t) {
+            const slider = document.getElementById('heroTempSlider');
+            slider.value = t;
+            updateHeroSim(t);
+        }
+
+        // ------------------------------------------
+        // 4. INTERACTIVE X-RAY LAB SELECTOR
+        // ------------------------------------------
+        const xrayTitles = {
+            1: 'قطعه انتخاب‌شده: مبدل آلومینیوم دایکست ۳بعدی — جداسازی ۱۰۰٪ آب و برق',
+            2: 'قطعه انتخاب‌شده: برد کنترل هوشمند PID + TRIAC — تثبیت دما با دقت ±۰.۵ درجه',
+            3: 'قطعه انتخاب‌شده: سنسور جریان هال-افکت و NTC دوگانه — حفاظت هوشمند Dry-Fire',
+            4: 'قطعه انتخاب‌شده: حفاظت چهارلایه ELCB — قطع برق زیر ۰.۱ ثانیه در نشتی ۱۰mA',
+            5: 'قطعه انتخاب‌شده: اتصالات برنجی استاندارد G1/2 و بدنه فوق‌فشرده نصب سریع'
+        };
+
+        function selectXray(idx) {
+            for (let i = 1; i <= 5; i++) {
+                const card = document.getElementById('xCard' + i);
+                const svgEl = document.getElementById('xSvg' + i);
+                if (card) {
+                    if (i === idx) {
+                        card.classList.remove('border', 'border-white/10');
+                        card.classList.add('border-2', 'border-thermal-500');
+                    } else {
+                        card.classList.remove('border-2', 'border-thermal-500');
+                        card.classList.add('border', 'border-white/10');
+                    }
+                }
+                if (svgEl) {
+                    svgEl.style.opacity = (i === idx) ? '1' : '0.28';
+                }
+            }
+            document.getElementById('xrayBanner').textContent = xrayTitles[idx] || '';
+        }
+
+        // ------------------------------------------
+        // 5. HEATING CHALLENGE INTERACTIVE TABS
+        // ------------------------------------------
+        const heatingScenarios = {
+            dual: {
+                badge: 'کاهش ۱۸ تا ۲۵ درصدی کل هزینه تأسیسات هر واحد',
+                title: 'یکپارچه‌سازی سرمایش و گرمایش با تهویه دوکاره + آب گرم مستقل با POU',
+                desc: 'به‌جای پرداخت دو هزینه جداگانه برای «سیستم سرمایش تابستان» و «پکیج و رادیاتور زمستان»، همان سیستم سرمایش (اسپلیت اینورتر، داکت‌اسپلیت یا مینی‌VRF) با قابلیت دوکاره (سرمایش/گرمایش) نصب می‌شود و تأمین آب گرم بهداشتی به POU سپرده می‌گردد.',
+                bullets: [
+                    'حذف کامل خرید پکیج، رادیاتورها، شیرآلات رادیاتور، کلکتور و لوله‌کشی کف',
+                    'حذف دودکش‌کشی، دریچه تأمین هوا و آزادسازی دیوارهای اتاق‌ها و بالکن',
+                    'جمع کل هزینه (تهویه دوکاره + POU) ۱۸ تا ۲۵٪ کمتر از (کولر + پکیج و شوفاژ)'
+                ],
+                savingTag: '۲۲٪ ارزان‌تر',
+                barLabel: 'روش یکپارچه (تهویه دوکاره + POU)',
+                barPct: '78%',
+                barWidth: '78%',
+                footNote: 'علاوه بر کاهش مستقیم هزینه ساخت، حذف رادیاتورها دست معمار داخلی را برای چیدمان و فروش لوکس‌تر واحدها باز می‌گذارد.'
+            },
+            electric: {
+                badge: 'ایده‌آل برای واحدهای نقلی، سوئیت‌ها و اداری-مسکونی',
+                title: 'حذف ۱۰۰٪ لوله‌کشی گاز و دودکش با گرمایش برقی هوشمند + POU',
+                desc: 'در واحدهای زیر ۸۵ متر، سوئیت‌ها، ویلاها و ساختمان‌های اداری-تجاری، ترکیب پنل‌های گرمایشی کم‌مصرف یا گرمایش از کف برقی هوشمند با آبگرمکن نقطه‌ای POU، نیاز به شبکه گازکشی گرمایشی، پکیج و تخریب کف برای لوله‌های شوفاژ را به‌طور کامل حذف می‌کند.',
+                bullets: [
+                    'حذف هزینه لوله‌کشی گاز داخلی، دودکش دوجداره و جابه‌جایی کلکتور',
+                    'ایمنی کامل ۱۰۰٪ برقی بدون ریسک نشت گاز یا مونوکسیدکربن',
+                    'کاهش قابل‌توجه هزینه اجرا و تسریع تحویل پروژه به خریداران'
+                ],
+                savingTag: '۲۶٪ ارزان‌تر',
+                barLabel: 'گرمایش برقی هوشمند + POU (حذف کامل گاز و لوله کف)',
+                barPct: '74%',
+                barWidth: '74%',
+                footNote: 'کنترل دمای هر اتاق به‌صورت مجزا و بدون هدررفت حرارتی در لوله‌های مدفون در کف ساختمان.'
+            },
+            hybrid: {
+                badge: 'مناسب پروژه‌هایی که الزام به نصب شوفاژ دارند',
+                title: 'مدل هیبریدی هوشمند: حذف لوله برگشت و دوبرابر شدن عمر پکیج',
+                desc: 'حتی در پروژه‌هایی که سازنده تصمیم به حفظ شوفاژ و پکیج دارد، نصب POU در نقاط دور از پکیج (حمام مستر، سرویس مهمان، روف‌گاردن یا مطبخ) هزینه لوله‌کشی برگشت آب گرم را حذف کرده و اجازه می‌دهد پکیج در ۸ ماه گرم سال کاملاً خاموش بماند.',
+                bullets: [
+                    'حذف کامل لوله‌کشی برگشت آب گرم، پمپ سیرکوله و عایق‌کاری مسیرهای طولانی',
+                    'خاموشی کامل پکیج در بهار، تابستان و پاییز ← افزایش ۲ برابری عمر مبدل پکیج',
+                    'رسیدن آب گرم زیر ۳ ثانیه در دورترین نقاط واحدهای بزرگ و دوبلکس'
+                ],
+                savingTag: '۱۵٪ کاهش هزینه + ۲x عمر پکیج',
+                barLabel: 'مدل هیبریدی (پکیج گرمایشی + POU نقاط دور)',
+                barPct: '85%',
+                barWidth: '85%',
+                footNote: 'بهترین راهکار برای واحدهای بزرگ‌متراژ و لوکس که فاصله سرویس‌ها تا پکیج بیش از ۱۰ متر است.'
+            }
+        };
+
+        function selectHeatingTab(key) {
+            const s = heatingScenarios[key];
+            if (!s) return;
+
+            ['dual', 'electric', 'hybrid'].forEach(k => {
+                const btn = document.getElementById('hTab-' + k);
+                if (k === key) {
+                    btn.className = 'flex-1 min-w-[200px] py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-l from-thermal-500 to-orange-600 text-white shadow-lg transition cursor-pointer';
+                } else {
+                    btn.className = 'flex-1 min-w-[200px] py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 transition cursor-pointer';
+                }
+            });
+
+            document.getElementById('hBadge').textContent = s.badge;
+            document.getElementById('hTitle').textContent = s.title;
+            document.getElementById('hDesc').textContent = s.desc;
+            document.getElementById('hBullets').innerHTML = s.bullets.map(b => `<li class="flex items-center gap-2"><span class="text-emerald-600 text-base">✓</span> ${b}</li>`).join('');
+            document.getElementById('hSavingTag').textContent = s.savingTag;
+            document.getElementById('hBarLabel').textContent = s.barLabel;
+            document.getElementById('hBarPct').textContent = s.barPct;
+            document.getElementById('hBarFill').style.width = s.barWidth;
+            document.getElementById('hFootNote').textContent = s.footNote;
+        }
+
+        // ------------------------------------------
+        // 6. INTERACTIVE DEVELOPER ROI ENGINE
+        // ------------------------------------------
+        let activeProjectType = 'office';
+        const roiProfiles = {
+            office: { label: 'پروژه اداری-تجاری', dev: 1.5, pipe: 27.5, hrs: 6.75, space: 0.6, water: 9000, capex: 29 },
+            residential: { label: 'پروژه مسکونی مدرن', dev: 2, pipe: 32, hrs: 7.5, space: 0.75, water: 12000, capex: 25 },
+            hotel: { label: 'هتل و مجتمع اقامتی', dev: 1.5, pipe: 36, hrs: 8.5, space: 0.85, water: 14500, capex: 33 }
+        };
+
+        function setProjectType(type) {
+            activeProjectType = type;
+            ['office', 'residential', 'hotel'].forEach(t => {
+                const btn = document.getElementById('pType-' + t);
+                if (t === type) {
+                    btn.className = 'px-4 py-2.5 rounded-xl bg-gradient-to-l from-thermal-500 to-orange-600 text-white shadow transition cursor-pointer';
+                } else {
+                    btn.className = 'px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/10 transition cursor-pointer';
+                }
+            });
+            recalcROI();
+        }
+
+        function recalcROI() {
+            const units = parseInt(document.getElementById('unitsRange').value, 10);
+            const includeHvac = document.getElementById('hvacToggle').checked;
+            const cfg = roiProfiles[activeProjectType];
+
+            const devices = Math.round(units * cfg.dev);
+            const pipes = Math.round(units * cfg.pipe * (includeHvac ? 1.18 : 1));
+            const hours = Math.round(units * cfg.hrs * (includeHvac ? 1.15 : 1));
+            const space = Math.max(8, Math.round(units * cfg.space * (includeHvac ? 1.25 : 1)));
+            const waterK = Math.round((units * cfg.water) / 1000);
+            const capexPct = Math.min(38, cfg.capex + (includeHvac ? 3 : 0));
+            const remPct = 100 - capexPct;
+
+            document.getElementById('roiUnitsVal').textContent = toFa(units);
+            document.getElementById('roiDevices').textContent = toFa(devices) + ' دستگاه';
+            document.getElementById('roiTypeLabel').textContent = cfg.label;
+            document.getElementById('roiPipes').textContent = toFa(pipes) + ' متر';
+            document.getElementById('roiHours').textContent = toFa(hours) + ' نفر-ساعت';
+            document.getElementById('roiSpace').textContent = toFa(space) + ' مترمربع';
+            document.getElementById('roiCapex').textContent = '~' + toFa(capexPct) + '٪';
+            document.getElementById('roiWater').textContent = toFa(waterK) + ' هزار لیتر آب/سال';
+            document.getElementById('roiBarText').textContent = `${toFa(remPct)}٪ (${toFa(capexPct)}٪ سود و صرفه‌جویی مستقیم)`;
+            document.getElementById('roiBarFill').style.width = remPct + '%';
+        }
+
+        // ------------------------------------------
+        // 7. FAQ ACCORDION
+        // ------------------------------------------
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const content = item.querySelector('.faq-content');
+            const icon = btn.querySelector('.faq-icon');
+            const isOpen = !content.classList.contains('hidden');
+
+            // Close others cleanly
+            document.querySelectorAll('#faqContainer .faq-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('#faqContainer .faq-icon').forEach(ic => {
+                ic.textContent = '+';
+                ic.style.transform = 'rotate(0deg)';
+            });
+
+            if (!isOpen) {
+                content.classList.remove('hidden');
+                icon.textContent = '−';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // ------------------------------------------
+        // 8. B2B CONSULTATION MODAL & FORM HANDLER
+        // ------------------------------------------
+        function openConsultModal(presetRole) {
+            document.getElementById('consultFormWrap').classList.remove('hidden');
+            document.getElementById('consultSuccessWrap').classList.add('hidden');
+            if (presetRole) {
+                const roleSel = document.getElementById('fRole');
+                for (let opt of roleSel.options) {
+                    if (opt.value === presetRole) {
+                        roleSel.value = presetRole;
+                        break;
+                    }
+                }
+            }
+            document.getElementById('consultModal').classList.remove('hidden');
+        }
+
+        function openConsultModalWithROI() {
+            const units = document.getElementById('unitsRange').value;
+            const label = roiProfiles[activeProjectType].label;
+            document.getElementById('fUnits').value = `${units} واحد (${label})`;
+            openConsultModal('سازنده ساختمان');
+        }
+
+        function closeConsultModal() {
+            document.getElementById('consultModal').classList.add('hidden');
+        }
+
+        function submitConsultForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('fName').value.trim();
+            const role = document.getElementById('fRole').value;
+            const units = document.getElementById('fUnits').value.trim();
+
+            document.getElementById('consultFormWrap').classList.add('hidden');
+            document.getElementById('consultSuccessWrap').classList.remove('hidden');
+            document.getElementById('consultSuccessMsg').textContent =
+                `سپاس از شما ${name} عزیز. درخواست شما با عنوان «${role}»${units ? ' برای پروژه ' + units : ''} در میز مهندسی فروش POU NEXUS ثبت شد و کارشناس ما در کمتر از ۲۴ ساعت کاری با شما تماس خواهد گرفت.`;
+            showToast('درخواست شما با موفقیت ثبت شد.');
+        }
+
+        // ------------------------------------------
+        // 9. SCROLL REVEAL OBSERVER & INIT
+        // ------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            updateHeroSim(42);
+            selectXray(1);
+            recalcROI();
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
