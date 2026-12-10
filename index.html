@@ -1307,17 +1307,13 @@
                 </form>
             </div>
 
-            <!-- Instant Confirmation State + Direct WhatsApp Option -->
+            <!-- Instant Confirmation State -->
             <div id="consultSuccessWrap" class="hidden text-center py-4 space-y-4">
                 <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 text-3xl font-black flex items-center justify-center mx-auto">✓</div>
                 <h4 class="text-xl font-black text-white">درخواست شما با موفقیت ثبت شد</h4>
                 <p id="consultSuccessMsg" class="text-xs sm:text-sm text-slate-300 leading-7"></p>
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
-                    <a id="whatsappFollowupBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition flex items-center justify-center gap-2">
-                        <span>ارسال سریع در واتساپ</span>
-                        <span>↗</span>
-                    </a>
-                    <button onclick="closeConsultModal()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition cursor-pointer">
+                <div class="flex items-center justify-center pt-2">
+                    <button onclick="closeConsultModal()" class="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition cursor-pointer">
                         بازگشت به وب‌سایت
                     </button>
                 </div>
@@ -1345,9 +1341,7 @@
             targetEmail: 'sales@pounexus.ir',
             // ۲) (اختیاری و پیشنهادی) کلید رایگان از web3forms.com — اگر پر کنید بدون نیاز به فعال‌سازی اولیه، فوری ایمیل می‌فرستد:
             web3formsAccessKey: '',
-            // ۳) شماره واتساپ شما با کد کشور (بدون + و بدون صفر اول، مثلاً 989121234567):
-            whatsappNumber: '989120000000',
-            // ۴) شماره نمایش داده‌شده در پایین سایت:
+            // ۳) شماره نمایش داده‌شده در پایین سایت:
             displayPhone: '0912-000-0000'
         };
 
@@ -1724,7 +1718,7 @@
                     if (data && data.success) deliveredViaEmail = true;
                 }
                 // Method B: FormSubmit AJAX (Zero-Backend Email Delivery Directly to targetEmail)
-                else if (SITE_CONFIG.targetEmail && SITE_CONFIG.targetEmail !== 'sales@pounexus.ir') {
+                else if (SITE_CONFIG.targetEmail && SITE_CONFIG.targetEmail !== 'mhr3828@gmail.com') {
                     const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SITE_CONFIG.targetEmail)}`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -1740,25 +1734,13 @@
                 console.warn('Email dispatch fallback:', networkErr);
             }
 
-            // Prepare WhatsApp Direct Message Link with Complete Project Summary
-            const waText =
-                `سلام، درخواست جلسه فنی و برآورد ${SITE_CONFIG.brandName}:%0A` +
-                `• نام: ${encodeURIComponent(name)}%0A` +
-                `• تماس: ${encodeURIComponent(phone)}%0A` +
-                `• نوع همکاری: ${encodeURIComponent(role)}%0A` +
-                `• پروژه: ${encodeURIComponent(units || 'ذکر نشده')}%0A` +
-                (note ? `• توضیحات: ${encodeURIComponent(note)}` : '');
-            const waLink = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${waText}`;
-            document.getElementById('whatsappFollowupBtn').setAttribute('href', waLink);
-
             // IMPORTANT: Reset the form immediately so reopening always shows clean empty fields!
             resetConsultFormState();
 
             document.getElementById('consultFormWrap').classList.add('hidden');
             document.getElementById('consultSuccessWrap').classList.remove('hidden');
             document.getElementById('consultSuccessMsg').textContent =
-                `سپاس از شما ${name} عزیز. درخواست شما با عنوان «${role}»${units ? ' برای پروژه ' + units : ''} با موفقیت ثبت شد. کارشناس مهندسی فروش ما در کمتر از ۲۴ ساعت کاری با شماره ${phone} تماس می‌گیرد.` +
-                (deliveredViaEmail ? '' : ' همچنین می‌توانید از دکمه زیر همین مشخصات را به‌صورت آنی در واتساپ ارسال کنید.');
+                `سپاس از شما ${name} عزیز. درخواست شما با عنوان «${role}»${units ? ' برای پروژه ' + units : ''} با موفقیت ثبت شد. کارشناس مهندسی فروش ما در کمتر از ۲۴ ساعت کاری با شماره ${phone} تماس می‌گیرد.`;
 
             showToast('درخواست شما ثبت و فرم به‌صورت خودکار پاک‌سازی شد.');
         }
