@@ -1223,16 +1223,6 @@
                     <button onclick="openConsultModal()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-thermal-500 to-orange-600 text-white font-black text-sm shadow-2xl shadow-thermal-500/35 hover:brightness-110 transition cursor-pointer">
                         ثبت درخواست جلسه فنی و برآورد رایگان
                     </button>
-                    <div class="grid grid-cols-2 gap-3">
-                        <button onclick="copyContact(SITE_CONFIG.displayPhone, 'شماره تماس مستقیم')" class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 flex items-center justify-center gap-2 transition cursor-pointer">
-                            <span id="footerPhoneLabel" dir="ltr">0912-000-0000</span>
-                            <span class="text-cryo-400">کپی</span>
-                        </button>
-                        <button onclick="copyContact(SITE_CONFIG.targetEmail, 'ایمیل رسمی B2B')" class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 flex items-center justify-center gap-2 transition cursor-pointer">
-                            <span id="footerEmailLabel" dir="ltr">mhr3828@gmail.com</span>
-                            <span class="text-cryo-400">کپی</span>
-                        </button>
-                    </div>
                 </div>
             </div>
 
@@ -1337,11 +1327,11 @@
         const SITE_CONFIG = {
             brandName: 'POU NEXUS',
             websiteUrl: 'https://mhr28.github.io/pounexus',
-            // ۱) ایمیل واقعی خودتان را اینجا وارد کنید تا پیام‌های فرم مستقیم به ایمیل شما ارسال شود:
+            // ۱) ایمیل واقعی شما برای دریافت پیام‌های فرم:
             targetEmail: 'mhr3828@gmail.com',
-            // ۲) (اختیاری و پیشنهادی) کلید رایگان از web3forms.com — اگر پر کنید بدون نیاز به فعال‌سازی اولیه، فوری ایمیل می‌فرستد:
+            // ۲) (اختیاری و پیشنهادی) کلید رایگان از web3forms.com — اگر پر کنید بدون نیاز به تأیید اولیه، فوری ایمیل می‌فرستد:
             web3formsAccessKey: '',
-            // ۳) شماره نمایش داده‌شده در پایین سایت:
+            // ۳) شماره تماس:
             displayPhone: '0904-499-3828'
         };
 
@@ -1693,12 +1683,12 @@
 
             const payload = {
                 subject: `درخواست جدید B2B از وب‌سایت ${SITE_CONFIG.brandName} — ${name}`,
-                'نام و نام خانوادگی': name,
-                'شماره تماس': phone,
-                'سمت / نوع همکاری': role,
-                'ابعاد پروژه': units || 'ذکر نشده',
-                'توضیحات': note || '—',
-                'منبع': SITE_CONFIG.websiteUrl
+                name: name,
+                phone: phone,
+                role: role,
+                units: units || 'ذکر نشده',
+                note: note || '—',
+                source: SITE_CONFIG.websiteUrl
             };
 
             let deliveredViaEmail = false;
@@ -1718,13 +1708,14 @@
                     if (data && data.success) deliveredViaEmail = true;
                 }
                 // Method B: FormSubmit AJAX (Zero-Backend Email Delivery Directly to targetEmail)
-                else if (SITE_CONFIG.targetEmail && SITE_CONFIG.targetEmail !== 'mhr3828@gmail.com') {
+                else if (SITE_CONFIG.targetEmail && SITE_CONFIG.targetEmail.includes('@')) {
                     const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SITE_CONFIG.targetEmail)}`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                         body: JSON.stringify({
                             _subject: payload.subject,
                             _template: 'table',
+                            _captcha: 'false',
                             ...payload
                         })
                     });
@@ -1749,8 +1740,10 @@
         // 9. SCROLL REVEAL OBSERVER & INIT
         // ------------------------------------------
         window.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('footerPhoneLabel').textContent = SITE_CONFIG.displayPhone;
-            document.getElementById('footerEmailLabel').textContent = SITE_CONFIG.targetEmail;
+            const phoneEl = document.getElementById('footerPhoneLabel');
+            const emailEl = document.getElementById('footerEmailLabel');
+            if (phoneEl) phoneEl.textContent = SITE_CONFIG.displayPhone;
+            if (emailEl) emailEl.textContent = SITE_CONFIG.targetEmail;
 
             updateHeroSim(42);
             selectXray(1);
