@@ -1130,4 +1130,438 @@
                 <div class="flex items-start gap-4">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white font-black text-xl flex items-center justify-center shrink-0 shadow-lg shadow-emerald-600/20">✓</div>
                     <div>
-                        <div class="text-base font-black text-obsidian-900">تضمین تصمیم‌
+                        <div class="text-base font-black text-obsidian-900">تضمین تصمیم‌گیری بدون ریسک: نصب پایلوت در واحد نمونه شما</div>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-6">
+                            برای پروژه‌های بالای ۲۰ واحد، امکان ارزیابی مهندسی رایگان (BOQ مقایسه هزینه واقعی) و تست میدانی دستگاه در یک واحد نمونه پیش از عقد قرارداد کلان فراهم است.
+                        </p>
+                    </div>
+                </div>
+                <a href="tel:09123432223" class="shrink-0 px-5 py-3 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition cursor-pointer">
+                    تماس برای تست واحد نمونه
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 07: TECHNICAL & COMMERCIAL FAQ ACCORDION       -->
+    <!-- ====================================================== -->
+    <section id="faq" class="bg-white text-obsidian-900 py-20 border-t border-slate-200 scroll-mt-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <div class="text-xs font-black tracking-widest uppercase text-thermal-600 mb-2">07 // ENGINEERING FAQ</div>
+                <h2 class="text-3xl font-black text-obsidian-900">پاسخ به پرسش‌های فنی مهندسان و سازندگان</h2>
+            </div>
+
+            <div class="space-y-3.5 reveal" id="faqContainer">
+                <!-- FAQ 1 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-obsidian-900 hover:bg-slate-100/70 transition cursor-pointer">
+                        <span>آیا برق تک‌فاز ساختمان برای نصب آبگرمکن‌های POU پاسخگو است؟</span>
+                        <span class="faq-icon text-thermal-600 text-xl font-black transition-transform duration-200">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-8 border-t border-slate-200/70 pt-4">
+                        بله. مدل‌های <strong>POU-35 (۱۶ آمپر)</strong> و <strong>POU-55 (۲۵ آمپر)</strong> کاملاً روی برق تک‌فاز استاندارد کار می‌کنند. به دلیل ضریب هم‌زمانی پایین مصرف آب گرم (باز بودن شیر تنها چند دقیقه در روز) و مدولاسیون هوشمند TRIAC که فقط متناسب با دبی واقعی توان می‌کشد، فشار مداومی به کنتور یا ترانس ساختمان وارد نمی‌شود.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-obsidian-900 hover:bg-slate-100/70 transition cursor-pointer">
+                        <span>در مناطق با آب دارای سختی و آهک بالا، مبدل دستگاه دچار رسوب نمی‌شود؟</span>
+                        <span class="faq-icon text-thermal-600 text-xl font-black transition-transform duration-200">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-8 border-t border-slate-200/70 pt-4">
+                        رسوب‌گذاری کربنات کلسیم عمدتاً در دماهای بالای ۶۰ درجه و روی المنت‌های غوطه‌ور رخ می‌دهد. در POU NEXUS دو عامل مانع رسوب می‌شوند: ۱) آب از داخل لوله صیقلی <strong>استیل ۳۱۶</strong> (جدا از المنت) عبور می‌کند، و ۲) آب فقط تا دمای مصرفی (۳۸ تا ۴۸ درجه) گرم می‌شود و هرگز به آستانه جوش و رسوب‌گذاری شدید نمی‌رسد.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-obsidian-900 hover:bg-slate-100/70 transition cursor-pointer">
+                        <span>ایمنی برق در محیط مرطوب حمام و زیر سینک چگونه تضمین می‌شود؟</span>
+                        <span class="faq-icon text-thermal-600 text-xl font-black transition-transform duration-200">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-8 border-t border-slate-200/70 pt-4">
+                        ایمنی در ۴ لایه مستقل طراحی شده است: جداسازی فیزیکی ۱۰۰٪ آب و برق درون مبدل دایکست، محافظ جان الکترونیکی داخلی (ELCB با حساسیت ۱۰ میلی‌آمپر و قطع زیر ۰.۱ ثانیه)، بدنه ضدپاشش آب با استاندارد <strong>IPX4</strong> و ترموستات اضطراری مکانیکی.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-obsidian-900 hover:bg-slate-100/70 transition cursor-pointer">
+                        <span>تحویل سفارش‌های انبوه چگونه زمان‌بندی می‌شود؟</span>
+                        <span class="faq-icon text-thermal-600 text-xl font-black transition-transform duration-200">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 leading-8 border-t border-slate-200/70 pt-4">
+                        ساختار تولید ما ظرف ۹۰ روز آماده تحویل سری اول است و پس از آن با ظرفیت ۳۰۰ تا ۳,۰۰۰ دستگاه در ماه، تحویل دقیقاً همگام با برنامه نازک‌کاری طبقات پروژه انجام می‌شود تا هیچ نیازی به انبارداری طولانی در کارگاه ساختمانی نباشد.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SECTION 08: FINAL B2B CTA & CORPORATE FOOTER           -->
+    <!-- ====================================================== -->
+    <section class="section-dark-grid text-white py-20 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel-bright rounded-[34px] p-8 sm:p-12 border border-thermal-500/40 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="text-xs font-mono font-bold text-cryo-400" dir="ltr">START YOUR PROJECT TRANSFORMATION</div>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+                        آماده‌اید هزینه تأسیسات پروژه بعدی خود را تا ۲۹٪ کاهش دهید؟
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-8">
+                        تیم مهندسی فروش B2B ما آماده برگزاری جلسه فنی، بررسی نقشه‌های تأسیسات پروژه و ارائه برآورد دقیق (BOQ) و هماهنگی نصب پایلوت در واحد نمونه شماست.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col gap-3.5">
+                    <a href="tel:09123432223" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-thermal-500 to-orange-600 text-white font-black text-sm shadow-2xl shadow-thermal-500/35 hover:brightness-110 transition cursor-pointer flex items-center justify-center gap-2.5">
+                        <span>تماس مستقیم با واحد مهندسی B2B</span>
+                        <span dir="ltr" class="font-mono text-base">0912-343-2223</span>
+                    </a>
+                    <button type="button" onclick="copyContact(SITE_CONFIG.phoneRaw, 'شماره تماس')" class="w-full py-3 px-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 transition cursor-pointer flex items-center justify-between">
+                        <span id="footerPhoneLabel" dir="ltr" class="font-mono text-sm text-white">0912-343-2223</span>
+                        <span class="text-cryo-400">کپی شماره تماس</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Minimal High-Tech Footer -->
+            <footer class="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-lg bg-thermal-500 text-white font-black flex items-center justify-center text-[11px]">⚡</span>
+                    <span class="font-bold text-slate-200">POU NEXUS</span>
+                    <span>— گروه فناوری و تولید سیستم‌های حرارتی نوین</span>
+                </div>
+                <div class="flex items-center gap-5">
+                    <a href="#breakthrough" class="hover:text-white transition">مزایا</a>
+                    <a href="#xray-lab" class="hover:text-white transition">محصولات</a>
+                    <a href="#roi-calculator" class="hover:text-white transition">محاسبه‌گر</a>
+                    <a href="#capacity" class="hover:text-white transition">ظرفیت تولید</a>
+                </div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- Clean Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-obsidian-900 text-white border border-cryo-400/40 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs font-bold">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span id="toastText">انجام شد.</span>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- INTERACTIVE ENGINE CONFIGURATION                       -->
+    <!-- ====================================================== -->
+    <script>
+        const SITE_CONFIG = {
+            brandName: 'POU NEXUS',
+            websiteUrl: 'https://mhr28.github.io/pounexus',
+            phoneRaw: '09044993828',
+            displayPhone: '0904-499-3828'
+        };
+
+        // ------------------------------------------
+        // 1. TOAST & CLIPBOARD UTILITY
+        // ------------------------------------------
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            t.classList.remove('translate-y-24', 'opacity-0');
+            t.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                t.classList.remove('translate-y-0', 'opacity-100');
+                t.classList.add('translate-y-24', 'opacity-0');
+            }, 3600);
+        }
+
+        function copyContact(text, label) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                showToast(label + ' کپی شد: ' + text);
+            } catch (e) {
+                showToast('اطلاعات تماس: ' + text);
+            }
+        }
+
+        // ------------------------------------------
+        // 2. NAVBAR SCROLL & MOBILE DRAWER
+        // ------------------------------------------
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNavbar');
+            if (window.scrollY > 30) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileDrawer').classList.toggle('hidden');
+        }
+
+        // ------------------------------------------
+        // 3. LIVE HERO PID TEMPERATURE SIMULATOR
+        // ------------------------------------------
+        function toFa(n) {
+            return n.toLocaleString('fa-IR');
+        }
+
+        function updateHeroSim(val) {
+            const temp = parseFloat(val);
+            const formatted = temp.toFixed(1) + '°C';
+            document.getElementById('oledTemp').textContent = formatted;
+            document.getElementById('heroOutLabel').textContent = 'خروجی دقیق (' + formatted + ')';
+
+            const ratio = Math.max(0, Math.min(1, (temp - 35) / 20));
+            const powerKw = (2.6 + ratio * 2.9).toFixed(1);
+            const barWidth = Math.round(42 + ratio * 86);
+            const arcDash = Math.round(95 + ratio * 105);
+
+            document.getElementById('oledPowerBar').setAttribute('width', barWidth);
+            document.getElementById('heroDialArc').setAttribute('stroke-dasharray', `${arcDash} ${220 - arcDash}`);
+
+            const badge = document.getElementById('simStatusBadge');
+            const glow = document.getElementById('heroAmbientGlow');
+            const stream = document.getElementById('heroHotStream');
+
+            if (temp <= 43) {
+                badge.textContent = `مصرف بهینه: ${powerKw} kW | ایمنی ضدسوختگی`;
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+                glow.style.background = 'radial-gradient(circle, rgba(0,212,255,0.28) 0%, rgba(255,126,71,0.22) 55%, transparent 75%)';
+                stream.setAttribute('stroke', '#FB923C');
+            } else if (temp <= 49) {
+                badge.textContent = `توان هوشمند: ${powerKw} kW | دقت ±۰.۵°C`;
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/35';
+                glow.style.background = 'radial-gradient(circle, rgba(255,90,31,0.34) 0%, rgba(0,212,255,0.16) 55%, transparent 75%)';
+                stream.setAttribute('stroke', '#FF5A1F');
+            } else {
+                badge.textContent = `حداکثر توان: ${powerKw} kW | قفل ایمنی فعال`;
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40';
+                glow.style.background = 'radial-gradient(circle, rgba(244,63,94,0.36) 0%, rgba(255,90,31,0.22) 55%, transparent 75%)';
+                stream.setAttribute('stroke', '#F43F5E');
+            }
+        }
+
+        function setHeroPreset(t) {
+            const slider = document.getElementById('heroTempSlider');
+            slider.value = t;
+            updateHeroSim(t);
+        }
+
+        // ------------------------------------------
+        // 4. INTERACTIVE X-RAY LAB SELECTOR
+        // ------------------------------------------
+        const xrayTitles = {
+            1: 'قطعه انتخاب‌شده: مبدل آلومینیوم دایکست ۳بعدی — جداسازی ۱۰۰٪ آب و برق',
+            2: 'قطعه انتخاب‌شده: برد کنترل هوشمند PID + TRIAC — تثبیت دما با دقت ±۰.۵ درجه',
+            3: 'قطعه انتخاب‌شده: سنسور جریان هال-افکت و NTC دوگانه — حفاظت هوشمند Dry-Fire',
+            4: 'قطعه انتخاب‌شده: حفاظت چهارلایه ELCB — قطع برق زیر ۰.۱ ثانیه در نشتی ۱۰mA',
+            5: 'قطعه انتخاب‌شده: اتصالات برنجی استاندارد G1/2 و بدنه فوق‌فشرده نصب سریع'
+        };
+
+        function selectXray(idx) {
+            for (let i = 1; i <= 5; i++) {
+                const card = document.getElementById('xCard' + i);
+                const svgEl = document.getElementById('xSvg' + i);
+                if (card) {
+                    if (i === idx) {
+                        card.classList.remove('border', 'border-white/10');
+                        card.classList.add('border-2', 'border-thermal-500');
+                    } else {
+                        card.classList.remove('border-2', 'border-thermal-500');
+                        card.classList.add('border', 'border-white/10');
+                    }
+                }
+                if (svgEl) {
+                    svgEl.style.opacity = (i === idx) ? '1' : '0.28';
+                }
+            }
+            document.getElementById('xrayBanner').textContent = xrayTitles[idx] || '';
+        }
+
+        // ------------------------------------------
+        // 5. HEATING CHALLENGE INTERACTIVE TABS
+        // ------------------------------------------
+        const heatingScenarios = {
+            dual: {
+                badge: 'کاهش ۱۸ تا ۲۵ درصدی کل هزینه تأسیسات هر واحد',
+                title: 'یکپارچه‌سازی سرمایش و گرمایش با تهویه دوکاره + آب گرم مستقل با POU',
+                desc: 'به‌جای پرداخت دو هزینه جداگانه برای «سیستم سرمایش تابستان» و «پکیج و رادیاتور زمستان»، همان سیستم سرمایش (اسپلیت اینورتر، داکت‌اسپلیت یا مینی‌VRF) با قابلیت دوکاره (سرمایش/گرمایش) نصب می‌شود و تأمین آب گرم بهداشتی به POU سپرده می‌گردد.',
+                bullets: [
+                    'حذف کامل خرید پکیج، رادیاتورها، شیرآلات رادیاتور، کلکتور و لوله‌کشی کف',
+                    'حذف دودکش‌کشی، دریچه تأمین هوا و آزادسازی دیوارهای اتاق‌ها و بالکن',
+                    'جمع کل هزینه (تهویه دوکاره + POU) ۱۸ تا ۲۵٪ کمتر از (کولر + پکیج و شوفاژ)'
+                ],
+                savingTag: '۲۲٪ ارزان‌تر',
+                barLabel: 'روش یکپارچه (تهویه دوکاره + POU)',
+                barPct: '78%',
+                barWidth: '78%',
+                footNote: 'علاوه بر کاهش مستقیم هزینه ساخت، حذف رادیاتورها دست معمار داخلی را برای چیدمان و فروش لوکس‌تر واحدها باز می‌گذارد.'
+            },
+            electric: {
+                badge: 'ایده‌آل برای واحدهای نقلی، سوئیت‌ها و اداری-مسکونی',
+                title: 'حذف ۱۰۰٪ لوله‌کشی گاز و دودکش با گرمایش برقی هوشمند + POU',
+                desc: 'در واحدهای زیر ۸۵ متر، سوئیت‌ها، ویلاها و ساختمان‌های اداری-تجاری، ترکیب پنل‌های گرمایشی کم‌مصرف یا گرمایش از کف برقی هوشمند با آبگرمکن نقطه‌ای POU، نیاز به شبکه گازکشی گرمایشی، پکیج و تخریب کف برای لوله‌های شوفاژ را به‌طور کامل حذف می‌کند.',
+                bullets: [
+                    'حذف هزینه لوله‌کشی گاز داخلی، دودکش دوجداره و جابه‌جایی کلکتور',
+                    'ایمنی کامل ۱۰۰٪ برقی بدون ریسک نشت گاز یا مونوکسیدکربن',
+                    'کاهش قابل‌توجه هزینه اجرا و تسریع تحویل پروژه به خریداران'
+                ],
+                savingTag: '۲۶٪ ارزان‌تر',
+                barLabel: 'گرمایش برقی هوشمند + POU (حذف کامل گاز و لوله کف)',
+                barPct: '74%',
+                barWidth: '74%',
+                footNote: 'کنترل دمای هر اتاق به‌صورت مجزا و بدون هدررفت حرارتی در لوله‌های مدفون در کف ساختمان.'
+            },
+            hybrid: {
+                badge: 'مناسب پروژه‌هایی که الزام به نصب شوفاژ دارند',
+                title: 'مدل هیبریدی هوشمند: حذف لوله برگشت و دوبرابر شدن عمر پکیج',
+                desc: 'حتی در پروژه‌هایی که سازنده تصمیم به حفظ شوفاژ و پکیج دارد، نصب POU در نقاط دور از پکیج (حمام مستر، سرویس مهمان، روف‌گاردن یا مطبخ) هزینه لوله‌کشی برگشت آب گرم را حذف کرده و اجازه می‌دهد پکیج در ۸ ماه گرم سال کاملاً خاموش بماند.',
+                bullets: [
+                    'حذف کامل لوله‌کشی برگشت آب گرم، پمپ سیرکوله و عایق‌کاری مسیرهای طولانی',
+                    'خاموشی کامل پکیج در بهار، تابستان و پاییز ← افزایش ۲ برابری عمر مبدل پکیج',
+                    'رسیدن آب گرم زیر ۳ ثانیه در دورترین نقاط واحدهای بزرگ و دوبلکس'
+                ],
+                savingTag: '۱۵٪ کاهش هزینه + ۲x عمر پکیج',
+                barLabel: 'مدل هیبریدی (پکیج گرمایشی + POU نقاط دور)',
+                barPct: '85%',
+                barWidth: '85%',
+                footNote: 'بهترین راهکار برای واحدهای بزرگ‌متراژ و لوکس که فاصله سرویس‌ها تا پکیج بیش از ۱۰ متر است.'
+            }
+        };
+
+        function selectHeatingTab(key) {
+            const s = heatingScenarios[key];
+            if (!s) return;
+
+            ['dual', 'electric', 'hybrid'].forEach(k => {
+                const btn = document.getElementById('hTab-' + k);
+                if (k === key) {
+                    btn.className = 'flex-1 min-w-[200px] py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-l from-thermal-500 to-orange-600 text-white shadow-lg transition cursor-pointer';
+                } else {
+                    btn.className = 'flex-1 min-w-[200px] py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-white/10 transition cursor-pointer';
+                }
+            });
+
+            document.getElementById('hBadge').textContent = s.badge;
+            document.getElementById('hTitle').textContent = s.title;
+            document.getElementById('hDesc').textContent = s.desc;
+            document.getElementById('hBullets').innerHTML = s.bullets.map(b => `<li class="flex items-center gap-2"><span class="text-emerald-600 text-base">✓</span> ${b}</li>`).join('');
+            document.getElementById('hSavingTag').textContent = s.savingTag;
+            document.getElementById('hBarLabel').textContent = s.barLabel;
+            document.getElementById('hBarPct').textContent = s.barPct;
+            document.getElementById('hBarFill').style.width = s.barWidth;
+            document.getElementById('hFootNote').textContent = s.footNote;
+        }
+
+        // ------------------------------------------
+        // 6. INTERACTIVE DEVELOPER ROI ENGINE
+        // ------------------------------------------
+        let activeProjectType = 'office';
+        const roiProfiles = {
+            office: { label: 'پروژه اداری-تجاری', dev: 1.5, pipe: 27.5, hrs: 6.75, space: 0.6, water: 9000, capex: 29 },
+            residential: { label: 'پروژه مسکونی مدرن', dev: 2, pipe: 32, hrs: 7.5, space: 0.75, water: 12000, capex: 25 },
+            hotel: { label: 'هتل و مجتمع اقامتی', dev: 1.5, pipe: 36, hrs: 8.5, space: 0.85, water: 14500, capex: 33 }
+        };
+
+        function setProjectType(type) {
+            activeProjectType = type;
+            ['office', 'residential', 'hotel'].forEach(t => {
+                const btn = document.getElementById('pType-' + t);
+                if (t === type) {
+                    btn.className = 'px-4 py-2.5 rounded-xl bg-gradient-to-l from-thermal-500 to-orange-600 text-white shadow transition cursor-pointer';
+                } else {
+                    btn.className = 'px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/10 transition cursor-pointer';
+                }
+            });
+            recalcROI();
+        }
+
+        function recalcROI() {
+            const units = parseInt(document.getElementById('unitsRange').value, 10);
+            const includeHvac = document.getElementById('hvacToggle').checked;
+            const cfg = roiProfiles[activeProjectType];
+
+            const devices = Math.round(units * cfg.dev);
+            const pipes = Math.round(units * cfg.pipe * (includeHvac ? 1.18 : 1));
+            const hours = Math.round(units * cfg.hrs * (includeHvac ? 1.15 : 1));
+            const space = Math.max(8, Math.round(units * cfg.space * (includeHvac ? 1.25 : 1)));
+            const waterK = Math.round((units * cfg.water) / 1000);
+            const capexPct = Math.min(38, cfg.capex + (includeHvac ? 3 : 0));
+            const remPct = 100 - capexPct;
+
+            document.getElementById('roiUnitsVal').textContent = toFa(units);
+            document.getElementById('roiDevices').textContent = toFa(devices) + ' دستگاه';
+            document.getElementById('roiTypeLabel').textContent = cfg.label;
+            document.getElementById('roiPipes').textContent = toFa(pipes) + ' متر';
+            document.getElementById('roiHours').textContent = toFa(hours) + ' نفر-ساعت';
+            document.getElementById('roiSpace').textContent = toFa(space) + ' مترمربع';
+            document.getElementById('roiCapex').textContent = '~' + toFa(capexPct) + '٪';
+            document.getElementById('roiWater').textContent = toFa(waterK) + ' هزار لیتر آب/سال';
+            document.getElementById('roiBarText').textContent = `${toFa(remPct)}٪ (${toFa(capexPct)}٪ سود و صرفه‌جویی مستقیم)`;
+            document.getElementById('roiBarFill').style.width = remPct + '%';
+        }
+
+        // ------------------------------------------
+        // 7. FAQ ACCORDION
+        // ------------------------------------------
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const content = item.querySelector('.faq-content');
+            const icon = btn.querySelector('.faq-icon');
+            const isOpen = !content.classList.contains('hidden');
+
+            document.querySelectorAll('#faqContainer .faq-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('#faqContainer .faq-icon').forEach(ic => {
+                ic.textContent = '+';
+                ic.style.transform = 'rotate(0deg)';
+            });
+
+            if (!isOpen) {
+                content.classList.remove('hidden');
+                icon.textContent = '−';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // ------------------------------------------
+        // 8. SCROLL REVEAL OBSERVER & INIT
+        // ------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            const phoneEl = document.getElementById('footerPhoneLabel');
+            if (phoneEl) phoneEl.textContent = SITE_CONFIG.displayPhone;
+
+            updateHeroSim(42);
+            selectXray(1);
+            recalcROI();
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
